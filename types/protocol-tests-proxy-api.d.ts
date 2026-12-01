@@ -5487,6 +5487,14 @@ export namespace ProtocolTestsProxyApi {
         activateTarget(params: Protocol.Target.ActivateTargetRequest): Promise<{id: number, result: void, sessionId: string}>;
 
         /**
+         * Starts loading an unloaded tab target without focusing it and returns
+         * without waiting for the load to finish. Does nothing if the tab is already
+         * loaded, is loading, or crashed.
+         * @experimental
+         */
+        loadTarget(params: Protocol.Target.LoadTargetRequest): Promise<{id: number, result: void, sessionId: string}>;
+
+        /**
          * Attaches to the target with given id.
          */
         attachToTarget(params: Protocol.Target.AttachToTargetRequest): Promise<{id: number, result: Protocol.Target.AttachToTargetResponse, sessionId: string}>;
@@ -5687,9 +5695,26 @@ export namespace ProtocolTestsProxyApi {
 
     export interface TracingApi {
         /**
+         * Returns a snapshot of the trace data recorded so far by the active tracing
+         * session, without stopping it. Data sources are flushed before the snapshot
+         * is taken.
+         * @experimental
+         */
+        clone(): Promise<{id: number, result: Protocol.Tracing.CloneResponse, sessionId: string}>;
+
+        /**
          * Stop trace events collection.
          */
         end(): Promise<{id: number, result: void, sessionId: string}>;
+
+        /**
+         * Flushes the data sources of the active tracing session into its trace
+         * buffer, e.g. to make data sources that only emit data when flushed (such as
+         * heap profilers) take a snapshot. The flushed data is part of the trace
+         * returned by `end` or `clone`.
+         * @experimental
+         */
+        flush(): Promise<{id: number, result: Protocol.Tracing.FlushResponse, sessionId: string}>;
 
         /**
          * Gets supported tracing categories.

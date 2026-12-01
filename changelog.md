@@ -1,7 +1,60 @@
 
 
+## Roll protocol to r1758431 — _2026-12-01T04:36:13.000Z_
+######  Diff: [`ce72288...8afbcdf`](https://github.com/ChromeDevTools/devtools-protocol/compare/ce72288...8afbcdf)
+
+```diff
+@@ domains/Target.pdl:80 @@ domain Target
+     parameters
+       TargetID targetId
+ 
++  # Starts loading an unloaded tab target without focusing it and returns
++  # without waiting for the load to finish. Does nothing if the tab is already
++  # loaded, is loading, or crashed.
++  experimental command loadTarget
++    parameters
++      TargetID targetId
++
+   # Attaches to the target with given id.
+   command attachToTarget
+     parameters
+diff --git a/pdl/domains/Tracing.pdl b/pdl/domains/Tracing.pdl
+index d070f3a9..4e868074 100644
+--- a/pdl/domains/Tracing.pdl
++++ b/pdl/domains/Tracing.pdl
+@@ -69,9 +69,28 @@ domain Tracing
+       chrome
+       system
+ 
++  # Returns a snapshot of the trace data recorded so far by the active tracing
++  # session, without stopping it. Data sources are flushed before the snapshot
++  # is taken.
++  experimental command clone
++    returns
++      # A handle of the stream that holds the snapshot as an uncompressed
++      # Perfetto protobuf trace, regardless of the session's `streamFormat` and
++      # `streamCompression`.
++      IO.StreamHandle stream
++
+   # Stop trace events collection.
+   command end
+ 
++  # Flushes the data sources of the active tracing session into its trace
++  # buffer, e.g. to make data sources that only emit data when flushed (such as
++  # heap profilers) take a snapshot. The flushed data is part of the trace
++  # returned by `end` or `clone`.
++  experimental command flush
++    returns
++      # Whether all data sources acknowledged the flush before it timed out.
++      boolean success
++
+   # Gets supported tracing categories.
+   experimental command getCategories
+     returns
+```
+
 ## Roll protocol to r1756183 — _2026-11-27T04:30:09.000Z_
-######  Diff: [`2711fe1...56496a4`](https://github.com/ChromeDevTools/devtools-protocol/compare/2711fe1...56496a4)
+######  Diff: [`2711fe1...ce72288`](https://github.com/ChromeDevTools/devtools-protocol/compare/2711fe1...ce72288)
 
 ```diff
 @@ domains/Browser.pdl:224 @@ domain Browser

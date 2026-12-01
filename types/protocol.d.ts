@@ -21015,6 +21015,10 @@ export namespace Protocol {
             targetId: TargetID;
         }
 
+        export interface LoadTargetRequest {
+            targetId: TargetID;
+        }
+
         export interface AttachToTargetRequest {
             targetId: TargetID;
             /**
@@ -21544,6 +21548,22 @@ export namespace Protocol {
          * @experimental
          */
         export type TracingBackend = ('auto' | 'chrome' | 'system');
+
+        export interface CloneResponse {
+            /**
+             * A handle of the stream that holds the snapshot as an uncompressed
+             * Perfetto protobuf trace, regardless of the session's `streamFormat` and
+             * `streamCompression`.
+             */
+            stream: IO.StreamHandle;
+        }
+
+        export interface FlushResponse {
+            /**
+             * Whether all data sources acknowledged the flush before it timed out.
+             */
+            success: boolean;
+        }
 
         export interface GetCategoriesResponse {
             /**
