@@ -9823,6 +9823,7 @@ export namespace Protocol {
 
         export const enum SetDeviceMetricsOverrideRequestScrollbarType {
             Overlay = 'overlay',
+            Classic = 'classic',
             Default = 'default',
         }
 
@@ -9914,7 +9915,7 @@ export namespace Protocol {
              * Scrollbar type. Default: `default`.
              * @experimental
              */
-            scrollbarType?: ('overlay' | 'default');
+            scrollbarType?: ('overlay' | 'classic' | 'default');
             /**
              * If set to true, enables screen orientation lock emulation, which
              * intercepts screen.orientation.lock() calls from the page and reports

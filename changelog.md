@@ -1,7 +1,24 @@
 
 
+## Roll protocol to r1759784 — _2026-12-02T04:35:12.000Z_
+######  Diff: [`3df8ed2...9e396c3`](https://github.com/ChromeDevTools/devtools-protocol/compare/3df8ed2...9e396c3)
+
+```diff
+@@ domains/Emulation.pdl:302 @@ domain Emulation
+         # Emulates scrollbars that float over the content, typically appearing
+         # only when scrolling.
+         overlay
++        # Emulates classic scrollbars that occupy space within the layout.
++        # Overrides `mobile`. Not supported on Android, iOS and ChromeOS, where
++        # the command fails.
++        classic
+         # Restores the platform's default scrollbar behavior, which might be
+         # classic (occupying space within the layout) or overlay, depending
+         # on the platform. Note: if `mobile` is `true`, the default scrollbar type is `overlay`.
+```
+
 ## Roll protocol to r1758431 — _2026-12-01T04:36:13.000Z_
-######  Diff: [`ce72288...8afbcdf`](https://github.com/ChromeDevTools/devtools-protocol/compare/ce72288...8afbcdf)
+######  Diff: [`ce72288...3df8ed2`](https://github.com/ChromeDevTools/devtools-protocol/compare/ce72288...3df8ed2)
 
 ```diff
 @@ domains/Target.pdl:80 @@ domain Target
@@ -43070,41 +43087,4 @@ index 8dad9c98..ee14676c 100644
    # Fired exactly once for each Trust Token operation. Depending on
    # the type of the operation and whether the operation succeeded or
    # failed, the event is fired before the corresponding request was sent
-```
-
-## Roll protocol to r1280070 — _2024-03-29T04:26:49.000Z_
-######  Diff: [`dce7d35...a0b1761`](https://github.com/ChromeDevTools/devtools-protocol/compare/dce7d35...a0b1761)
-
-```diff
-@@ browser_protocol.pdl:4159 @@ domain Emulation
-       experimental optional DisplayFeature displayFeature
-       # If set, the posture of a foldable device. If not set the posture is set
-       # to continuous.
--      experimental optional DevicePosture devicePosture
-+      # Deprecated, use Emulation.setDevicePostureOverride.
-+      experimental deprecated optional DevicePosture devicePosture
-+
-+  # Start reporting the given posture value to the Device Posture API.
-+  # This override can also be set in setDeviceMetricsOverride().
-+  experimental command setDevicePostureOverride
-+    parameters
-+      DevicePosture posture
-+
-+  # Clears a device posture override set with either setDeviceMetricsOverride()
-+  # or setDevicePostureOverride() and starts using posture information from the
-+  # platform again.
-+  # Does nothing if no override is set.
-+  experimental command clearDevicePostureOverride
- 
-   experimental command setScrollbarsHidden
-     parameters
-@@ -5817,6 +5830,8 @@ domain Network
-       optional boolean fromServiceWorker
-       # Specifies that the request was served from the prefetch cache.
-       optional boolean fromPrefetchCache
-+      # Specifies that the request was served from the prefetch cache.
-+      optional boolean fromEarlyHints
-       # Information about how Service Worker Static Router was used.
-       experimental optional ServiceWorkerRouterInfo serviceWorkerRouterInfo
-       # Total number of bytes received for this request so far.
 ```
