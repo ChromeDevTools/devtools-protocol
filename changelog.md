@@ -1,7 +1,7 @@
 
 
 ## Roll protocol to r1759784 — _2026-12-02T04:35:12.000Z_
-######  Diff: [`3df8ed2...9e396c3`](https://github.com/ChromeDevTools/devtools-protocol/compare/3df8ed2...9e396c3)
+######  Diff: [`3df8ed2...59b37a0`](https://github.com/ChromeDevTools/devtools-protocol/compare/3df8ed2...59b37a0)
 
 ```diff
 @@ domains/Emulation.pdl:302 @@ domain Emulation
@@ -43055,36 +43055,4 @@ index 8dad9c98..ee14676c 100644
 +    returns
 +      integer badgeCount
 +      array of FileHandler fileHandlers
-```
-
-## Roll protocol to r1281655 — _2024-04-03T04:26:30.000Z_
-######  Diff: [`a0b1761...5f4d1e6`](https://github.com/ChromeDevTools/devtools-protocol/compare/a0b1761...5f4d1e6)
-
-```diff
-@@ browser_protocol.pdl:6123 @@ domain Network
-     properties
-       # The reason the cookie was exempted.
-       CookieExemptionReason exemptionReason
-+      # The string representing this individual cookie as it would appear in the header.
-+      string cookieLine
-       # The cookie object representing the cookie.
-       Cookie cookie
- 
-@@ -6957,6 +6959,16 @@ domain Network
-       # the response with the corresponding reason.
-       optional array of ExemptedSetCookieWithReason exemptedCookies
- 
-+  # Fired when 103 Early Hints headers is received in addition to the common response.
-+  # Not every responseReceived event will have an responseReceivedEarlyHints fired.
-+  # Only one responseReceivedEarlyHints may be fired for eached responseReceived event.
-+  experimental event responseReceivedEarlyHints
-+    parameters
-+      # Request identifier. Used to match this information to another responseReceived event.
-+      RequestId requestId
-+      # Raw response headers as they were received over the wire.
-+      Headers headers
-+
-   # Fired exactly once for each Trust Token operation. Depending on
-   # the type of the operation and whether the operation succeeded or
-   # failed, the event is fired before the corresponding request was sent
 ```
