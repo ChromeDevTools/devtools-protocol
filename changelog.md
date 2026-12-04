@@ -1,5 +1,19 @@
 
 
+## Roll protocol to r1762403 — _2026-12-04T04:29:04.000Z_
+######  Diff: [`92e3349...883bf30`](https://github.com/ChromeDevTools/devtools-protocol/compare/92e3349...883bf30)
+
+```diff
+@@ domains/Network.pdl:2104 @@ domain Network
+       FailedToUnwrapKey
+       SessionDeletedDuringRefresh
+       CrossOriginRegistrationSiteNotIncluded
+-      InvalidPreProvisionedKeyInitiatorMissing
+       PreProvisionedKeyAccessNotGranted
+       PreProvisionedKeyNotFound
+       AttestationCertificationError
+```
+
 ## Roll protocol to r1759784 — _2026-12-02T04:35:12.000Z_
 ######  Diff: [`3df8ed2...59b37a0`](https://github.com/ChromeDevTools/devtools-protocol/compare/3df8ed2...59b37a0)
 
@@ -43016,43 +43030,4 @@ index 8dad9c98..ee14676c 100644
        scrollbar
        scrollbar-thumb
        scrollbar-button
-```
-
-## Roll protocol to r1282316 — _2024-04-04T04:27:08.000Z_
-######  Diff: [`5f4d1e6...85c9096`](https://github.com/ChromeDevTools/devtools-protocol/compare/5f4d1e6...85c9096)
-
-```diff
-@@ browser_protocol.pdl:12123 @@ experimental domain FedCm
-   # Resets the cooldown time, if any, to allow the next FedCM call to show
-   # a dialog even if one was recently dismissed by the user.
-   command resetCooldown
-+
-+# This domain allows interacting with the browser to control PWAs.
-+experimental domain PWA
-+
-+  # The following types are the replica of
-+  # https://crsrc.org/c/chrome/browser/web_applications/proto/web_app_os_integration_state.proto;drc=9910d3be894c8f142c977ba1023f30a656bc13fc;l=67
-+  type FileHandlerAccept extends object
-+    properties
-+      # New name of the mimetype according to
-+      # https://www.iana.org/assignments/media-types/media-types.xhtml
-+      string mediaType
-+      array of string fileExtensions
-+
-+  type FileHandler extends object
-+    properties
-+      string action
-+      array of FileHandlerAccept accepts
-+      string displayName
-+
-+  # Returns the following OS state for the given manifest id.
-+  command getOsAppState
-+    parameters
-+      # The id from the webapp's manifest file, commonly it's the url of the
-+      # site installing the webapp. See
-+      # https://web.dev/learn/pwa/web-app-manifest.
-+      string manifestId
-+    returns
-+      integer badgeCount
-+      array of FileHandler fileHandlers
 ```

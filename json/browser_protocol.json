@@ -18364,7 +18364,6 @@
                         "FailedToUnwrapKey",
                         "SessionDeletedDuringRefresh",
                         "CrossOriginRegistrationSiteNotIncluded",
-                        "InvalidPreProvisionedKeyInitiatorMissing",
                         "PreProvisionedKeyAccessNotGranted",
                         "PreProvisionedKeyNotFound",
                         "AttestationCertificationError",
