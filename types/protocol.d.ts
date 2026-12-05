@@ -4135,11 +4135,35 @@ export namespace Protocol {
         }
 
         /**
+         * Represents the reason a set of WebMCP script tools was rejected.
+         */
+        export type WebMCPToolRejectionReason = ('Unspecified' | 'Security' | 'Throttling' | 'Quality' | 'ScanPending');
+
+        /**
+         * Details for issues about WebMCP script tools that were rejected and not
+         * exposed to an agent.
+         */
+        export interface WebMCPToolRejectionIssueDetails {
+            /**
+             * Reason why the tool set was rejected.
+             */
+            reason: WebMCPToolRejectionReason;
+            /**
+             * Names of the rejected tools.
+             */
+            toolNames: string[];
+            /**
+             * The frame that declared the rejected tools.
+             */
+            frameId: Page.FrameId;
+        }
+
+        /**
          * A unique identifier for the type of issue. Each type may use one of the
          * optional fields in InspectorIssueDetails to convey more specific
          * information about the kind of issue.
          */
-        export type InspectorIssueCode = ('CookieIssue' | 'MixedContentIssue' | 'BlockedByResponseIssue' | 'HeavyAdIssue' | 'ContentSecurityPolicyIssue' | 'SharedArrayBufferIssue' | 'CorsIssue' | 'QuirksModeIssue' | 'PartitioningBlobURLIssue' | 'NavigatorUserAgentIssue' | 'GenericIssue' | 'DeprecationIssue' | 'ClientHintIssue' | 'FederatedAuthRequestIssue' | 'BounceTrackingIssue' | 'CookieDeprecationMetadataIssue' | 'StylesheetLoadingIssue' | 'FederatedAuthUserInfoRequestIssue' | 'PropertyRuleIssue' | 'SharedDictionaryIssue' | 'ElementAccessibilityIssue' | 'SRIMessageSignatureIssue' | 'UnencodedDigestIssue' | 'ConnectionAllowlistIssue' | 'UserReidentificationIssue' | 'PermissionElementIssue' | 'PerformanceIssue' | 'SelectivePermissionsInterventionIssue' | 'EmailVerificationRequestIssue' | 'LazyLoadImageIssue' | 'WebInstallIssue' | 'ViewportFitCoverMissingSafeAreaInsetTopIssue');
+        export type InspectorIssueCode = ('CookieIssue' | 'MixedContentIssue' | 'BlockedByResponseIssue' | 'HeavyAdIssue' | 'ContentSecurityPolicyIssue' | 'SharedArrayBufferIssue' | 'CorsIssue' | 'QuirksModeIssue' | 'PartitioningBlobURLIssue' | 'NavigatorUserAgentIssue' | 'GenericIssue' | 'DeprecationIssue' | 'ClientHintIssue' | 'FederatedAuthRequestIssue' | 'BounceTrackingIssue' | 'CookieDeprecationMetadataIssue' | 'StylesheetLoadingIssue' | 'FederatedAuthUserInfoRequestIssue' | 'PropertyRuleIssue' | 'SharedDictionaryIssue' | 'ElementAccessibilityIssue' | 'SRIMessageSignatureIssue' | 'UnencodedDigestIssue' | 'ConnectionAllowlistIssue' | 'UserReidentificationIssue' | 'PermissionElementIssue' | 'PerformanceIssue' | 'SelectivePermissionsInterventionIssue' | 'EmailVerificationRequestIssue' | 'LazyLoadImageIssue' | 'WebInstallIssue' | 'ViewportFitCoverMissingSafeAreaInsetTopIssue' | 'WebMCPToolRejectionIssue');
 
         /**
          * This struct holds a list of optional fields with additional information
@@ -4182,6 +4206,7 @@ export namespace Protocol {
             lazyLoadImageIssueDetails?: LazyLoadImageIssueDetails;
             webInstallIssueDetails?: WebInstallIssueDetails;
             viewportFitCoverMissingSafeAreaInsetTopIssueDetails?: ViewportFitCoverMissingSafeAreaInsetTopIssueDetails;
+            webMCPToolRejectionIssueDetails?: WebMCPToolRejectionIssueDetails;
         }
 
         /**

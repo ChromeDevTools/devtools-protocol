@@ -1,7 +1,56 @@
 
 
+## Roll protocol to r1763548 — _2026-12-05T04:27:48.000Z_
+######  Diff: [`31c70b0...1576c9c`](https://github.com/ChromeDevTools/devtools-protocol/compare/31c70b0...1576c9c)
+
+```diff
+@@ domains/Audits.pdl:789 @@ experimental domain Audits
+       # The frame that triggered the issue.
+       Page.FrameId frameId
+ 
++  # Represents the reason a set of WebMCP script tools was rejected.
++  type WebMCPToolRejectionReason extends string
++    enum
++      Unspecified
++      Security
++      Throttling
++      Quality
++      ScanPending
++
++  # Details for issues about WebMCP script tools that were rejected and not
++  # exposed to an agent.
++  type WebMCPToolRejectionIssueDetails extends object
++    properties
++      # Reason why the tool set was rejected.
++      WebMCPToolRejectionReason reason
++      # Names of the rejected tools.
++      array of string toolNames
++      # The frame that declared the rejected tools.
++      Page.FrameId frameId
++
+   # A unique identifier for the type of issue. Each type may use one of the
+   # optional fields in InspectorIssueDetails to convey more specific
+   # information about the kind of issue.
+@@ -827,6 +847,7 @@ experimental domain Audits
+       LazyLoadImageIssue
+       WebInstallIssue
+       ViewportFitCoverMissingSafeAreaInsetTopIssue
++      WebMCPToolRejectionIssue
+ 
+   # This struct holds a list of optional fields with additional information
+   # specific to the kind of issue. When adding a new issue code, please also
+@@ -865,6 +886,7 @@ experimental domain Audits
+       optional LazyLoadImageIssueDetails lazyLoadImageIssueDetails
+       optional WebInstallIssueDetails webInstallIssueDetails
+       optional ViewportFitCoverMissingSafeAreaInsetTopIssueDetails viewportFitCoverMissingSafeAreaInsetTopIssueDetails
++      optional WebMCPToolRejectionIssueDetails webMCPToolRejectionIssueDetails
+ 
+   # A unique id for a DevTools inspector issue. Allows other entities (e.g.
+   # exceptions, CDP message, console messages, etc.) to reference an issue.
+```
+
 ## Roll protocol to r1762403 — _2026-12-04T04:29:04.000Z_
-######  Diff: [`92e3349...883bf30`](https://github.com/ChromeDevTools/devtools-protocol/compare/92e3349...883bf30)
+######  Diff: [`92e3349...31c70b0`](https://github.com/ChromeDevTools/devtools-protocol/compare/92e3349...31c70b0)
 
 ```diff
 @@ domains/Network.pdl:2104 @@ domain Network
@@ -43015,19 +43064,4 @@ index 8dad9c98..ee14676c 100644
  # Audits domain allows investigation of page violations and possible improvements.
  experimental domain Audits
    depends on Network
-```
-
-## Roll protocol to r1284279 — _2024-04-09T04:26:29.000Z_
-######  Diff: [`85c9096...91c5005`](https://github.com/ChromeDevTools/devtools-protocol/compare/85c9096...91c5005)
-
-```diff
-@@ browser_protocol.pdl:2575 @@ domain DOM
-       grammar-error
-       highlight
-       first-line-inherited
-+      scroll-marker
-+      scroll-markers
-       scrollbar
-       scrollbar-thumb
-       scrollbar-button
 ```
