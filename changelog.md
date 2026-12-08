@@ -1,7 +1,56 @@
 
 
+## Roll protocol to r1765323 — _2026-12-08T04:28:53.000Z_
+######  Diff: [`680f8a4...f773fe8`](https://github.com/ChromeDevTools/devtools-protocol/compare/680f8a4...f773fe8)
+
+```diff
+@@ domains/Audits.pdl:746 @@ experimental domain Audits
+ 
+   type WebInstallIssueReason extends string
+     enum
++      # Legacy fallback when a more specific failure reason is unavailable.
+       ManifestParsingOrNetworkError
+       StartUrlInvalid
+       ManifestMissingNameOrShortName
+       ManifestMissingId
+       NoManifest
++      ManifestNetworkError
++      ManifestParsingError
++      ManifestInvalidContentType
++      ManifestRedirectNotAllowed
+ 
+   # This issue reports a failure involving a web app manifest used by a Web
+   # Install operation.
+diff --git a/pdl/domains/Page.pdl b/pdl/domains/Page.pdl
+index 0a25270e..9fc5cae2 100644
+--- a/pdl/domains/Page.pdl
++++ b/pdl/domains/Page.pdl
+@@ -108,6 +108,7 @@ domain Page
+       compute-pressure
+       controlled-frame
+       cross-origin-isolated
++      cross-origin-storage
+       deferred-fetch
+       deferred-fetch-minimal
+       device-attributes
+@@ -849,9 +850,10 @@ domain Page
+       optional Network.AdAncestry adScriptAncestry
+ 
+   # Returns the words that the frame's document added to its spell check custom
+-  # dictionary with `document.spellCheckCustomDictionary.addWords()`, sorted.
+-  # Page script cannot read the dictionary back; this lets developers inspect
+-  # it.
++  # dictionary with `document.spellCheckCustomDictionary.addWords()`, sorted,
++  # in the form the browser stores them, which can differ from the strings the
++  # page supplied (e.g. normalized). Page script cannot read the dictionary
++  # back; this lets developers inspect it.
+   experimental command getSpellCheckCustomDictionary
+     parameters
+       FrameId frameId
+```
+
 ## Roll protocol to r1763548 — _2026-12-05T04:27:48.000Z_
-######  Diff: [`31c70b0...1576c9c`](https://github.com/ChromeDevTools/devtools-protocol/compare/31c70b0...1576c9c)
+######  Diff: [`31c70b0...680f8a4`](https://github.com/ChromeDevTools/devtools-protocol/compare/31c70b0...680f8a4)
 
 ```diff
 @@ domains/Audits.pdl:789 @@ experimental domain Audits

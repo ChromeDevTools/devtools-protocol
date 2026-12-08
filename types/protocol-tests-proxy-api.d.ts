@@ -4264,9 +4264,10 @@ export namespace ProtocolTestsProxyApi {
 
         /**
          * Returns the words that the frame's document added to its spell check custom
-         * dictionary with `document.spellCheckCustomDictionary.addWords()`, sorted.
-         * Page script cannot read the dictionary back; this lets developers inspect
-         * it.
+         * dictionary with `document.spellCheckCustomDictionary.addWords()`, sorted,
+         * in the form the browser stores them, which can differ from the strings the
+         * page supplied (e.g. normalized). Page script cannot read the dictionary
+         * back; this lets developers inspect it.
          * @experimental
          */
         getSpellCheckCustomDictionary(params: Protocol.Page.GetSpellCheckCustomDictionaryRequest): Promise<{id: number, result: Protocol.Page.GetSpellCheckCustomDictionaryResponse, sessionId: string}>;

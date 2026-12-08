@@ -2426,7 +2426,11 @@
                         "StartUrlInvalid",
                         "ManifestMissingNameOrShortName",
                         "ManifestMissingId",
-                        "NoManifest"
+                        "NoManifest",
+                        "ManifestNetworkError",
+                        "ManifestParsingError",
+                        "ManifestInvalidContentType",
+                        "ManifestRedirectNotAllowed"
                     ]
                 },
                 {
@@ -22177,6 +22181,7 @@
                         "compute-pressure",
                         "controlled-frame",
                         "cross-origin-isolated",
+                        "cross-origin-storage",
                         "deferred-fetch",
                         "deferred-fetch-minimal",
                         "device-attributes",
@@ -24109,7 +24114,7 @@
                 },
                 {
                     "name": "getSpellCheckCustomDictionary",
-                    "description": "Returns the words that the frame's document added to its spell check custom\ndictionary with `document.spellCheckCustomDictionary.addWords()`, sorted.\nPage script cannot read the dictionary back; this lets developers inspect\nit.",
+                    "description": "Returns the words that the frame's document added to its spell check custom\ndictionary with `document.spellCheckCustomDictionary.addWords()`, sorted,\nin the form the browser stores them, which can differ from the strings the\npage supplied (e.g. normalized). Page script cannot read the dictionary\nback; this lets developers inspect it.",
                     "experimental": true,
                     "parameters": [
                         {

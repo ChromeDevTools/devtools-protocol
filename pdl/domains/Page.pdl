@@ -108,6 +108,7 @@ domain Page
       compute-pressure
       controlled-frame
       cross-origin-isolated
+      cross-origin-storage
       deferred-fetch
       deferred-fetch-minimal
       device-attributes
@@ -849,9 +850,10 @@ domain Page
       optional Network.AdAncestry adScriptAncestry
 
   # Returns the words that the frame's document added to its spell check custom
-  # dictionary with `document.spellCheckCustomDictionary.addWords()`, sorted.
-  # Page script cannot read the dictionary back; this lets developers inspect
-  # it.
+  # dictionary with `document.spellCheckCustomDictionary.addWords()`, sorted,
+  # in the form the browser stores them, which can differ from the strings the
+  # page supplied (e.g. normalized). Page script cannot read the dictionary
+  # back; this lets developers inspect it.
   experimental command getSpellCheckCustomDictionary
     parameters
       FrameId frameId
