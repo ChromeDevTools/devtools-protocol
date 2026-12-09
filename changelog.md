@@ -1,7 +1,109 @@
 
 
+## Roll protocol to r1766765 — _2026-12-09T04:35:19.000Z_
+######  Diff: [`f9c5077...abe3b0f`](https://github.com/ChromeDevTools/devtools-protocol/compare/f9c5077...abe3b0f)
+
+```diff
+@@ domains/Network.pdl:1020 @@ domain Network
+       # conditions can be configured by leaving the urlPattern for the conditions empty. These global conditions are
+       # also applied for throttling of p2p connections.
+       array of NetworkConditions matchedNetworkConditions
++      # True to block P2P/WebRTC traffic (e.g. ICE/STUN/TURN).
++      optional boolean blockP2P
+     returns
+       # An id for each entry in matchedNetworkConditions. The id will be included in the requestWillBeSentExtraInfo for
+       # requests affected by a rule.
+diff --git a/pdl/domains/Page.pdl b/pdl/domains/Page.pdl
+index 9fc5cae2..b6e9df73 100644
+--- a/pdl/domains/Page.pdl
++++ b/pdl/domains/Page.pdl
+@@ -1332,10 +1332,60 @@ domain Page
+   command setInterceptFileChooserDialog
+     parameters
+       boolean enabled
+-      # If true, cancels the dialog by emitting relevant events (if any)
+-      # in addition to not showing it if the interception is enabled
+-      # (default: false).
+-      experimental optional boolean cancel
++      # Deprecated: use `mode: "cancel"` instead. If true, cancels the dialog
++      # by emitting relevant events (if any) in addition to not showing it if
++      # the interception is enabled (default: false). Cannot be specified
++      # together with `mode`.
++      experimental deprecated optional boolean cancel
++      # Intercepts file chooser requests in the browser process instead of the
++      # renderer, allowing both `<input type="file">` and File System Access
++      # pickers (`showOpenFilePicker`, `showSaveFilePicker`,
++      # `showDirectoryPicker`) to be intercepted. `Page.fileChooserOpened` omits
++      # `backendNodeId` when `mode` is specified.
++      # - `handle`: emits `Page.fileChooserOpened` with `requestId` and waits
++      #   for `Page.handleFileChooser` to accept or cancel the dialog.
++      # - `cancel`: emits `Page.fileChooserOpened` without `requestId` and
++      #   cancels the dialog immediately.
++      # When omitted, falls back to legacy renderer-side interception. When
++      # multiple sessions on the same target specify `mode`,
++      # `Page.fileChooserOpened` is broadcast to all of them; if any session
++      # uses `mode: "cancel"`, `Page.fileChooserOpened` is emitted without
++      # `requestId` and the dialog is canceled immediately; otherwise the first
++      # `Page.handleFileChooser` response wins and the chooser is canceled once
++      # all participating sessions disable interception, call `Page.disable`, or
++      # disconnect. Mixing `mode` with legacy interception across different
++      # sessions on the same target is rejected with an error. If another
++      # intercepted chooser opens while one is pending, the earlier pending
++      # chooser is canceled (concurrent `<input type="file">` requests are
++      # instead rejected before interception). `mode: "handle"` requires local
++      # file access permissions. Ignored when `enabled` is false.
++      experimental optional enum mode
++        handle
++        cancel
++
++  # Accepts or cancels a file chooser dialog that was intercepted via
++  # `Page.setInterceptFileChooserDialog` with `mode: "handle"`. When
++  # `action` is `accept` for a directory picker, the follow-up directory
++  # confirmation prompt is also accepted. Restricted-directory dialogs and
++  # permission requests made later by the page are not affected.
++  experimental command handleFileChooser
++    parameters
++      # Identifier from `Page.fileChooserOpened` for the file chooser request
++      # to handle.
++      string requestId
++      # Action to take: 'accept' to select `paths` (canceling the dialog if the
++      # paths cannot be selected for the requested dialog type) or 'cancel' to
++      # dismiss the dialog.
++      enum action
++        accept
++        cancel
++      # Non-empty array of absolute file or directory paths to select when
++      # action is 'accept'. The paths must not contain '.' or '..' components
++      # or null characters. On Windows, their components must not end with a
++      # dot or a space, a colon is only allowed in the drive letter, and the
++      # Win32 file and device namespace prefixes are not allowed. Required for
++      # `accept` and ignored for `cancel`.
++      optional array of string paths
+ 
+   event domContentEventFired
+     parameters
+@@ -1352,6 +1402,17 @@ domain Page
+         selectMultiple
+       # Input node id. Only present for file choosers opened via an `<input type="file">` element.
+       experimental optional DOM.BackendNodeId backendNodeId
++      # File chooser dialog type. Only present when intercepted in the browser
++      # via `Page.setInterceptFileChooserDialog` with `mode`.
++      experimental optional enum type
++        openFile
++        saveFile
++        directory
++      # Identifier for this file chooser request, to be passed back to
++      # `Page.handleFileChooser`. Only present when intercepted in the browser
++      # via `Page.setInterceptFileChooserDialog` with `mode: "handle"` (and no
++      # session on the target uses `mode: "cancel"`).
++      experimental optional string requestId
+ 
+   # Fired when frame has been attached to its parent.
+   event frameAttached
+```
+
 ## Roll protocol to r1765323 — _2026-12-08T04:28:53.000Z_
-######  Diff: [`680f8a4...f773fe8`](https://github.com/ChromeDevTools/devtools-protocol/compare/680f8a4...f773fe8)
+######  Diff: [`680f8a4...f9c5077`](https://github.com/ChromeDevTools/devtools-protocol/compare/680f8a4...f9c5077)
 
 ```diff
 @@ domains/Audits.pdl:746 @@ experimental domain Audits
@@ -43094,23 +43196,4 @@ index 8dad9c98..ee14676c 100644
        integer badgeCount
        array of FileHandler fileHandlers
 +
-```
-
-## Roll protocol to r1285609 — _2024-04-11T04:26:18.000Z_
-######  Diff: [`adb454e...78bb0d0`](https://github.com/ChromeDevTools/devtools-protocol/compare/adb454e...78bb0d0)
-
-```diff
-@@ browser_protocol.pdl:475 @@ experimental domain Animation
-       # Animation that was started.
-       Animation animation
- 
-+  # Event for animation that has been updated.
-+  event animationUpdated
-+    parameters
-+      # Animation that was updated.
-+      Animation animation
-+
- # Audits domain allows investigation of page violations and possible improvements.
- experimental domain Audits
-   depends on Network
 ```

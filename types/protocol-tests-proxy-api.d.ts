@@ -4541,6 +4541,16 @@ export namespace ProtocolTestsProxyApi {
         setInterceptFileChooserDialog(params: Protocol.Page.SetInterceptFileChooserDialogRequest): Promise<{id: number, result: void, sessionId: string}>;
 
         /**
+         * Accepts or cancels a file chooser dialog that was intercepted via
+         * `Page.setInterceptFileChooserDialog` with `mode: "handle"`. When
+         * `action` is `accept` for a directory picker, the follow-up directory
+         * confirmation prompt is also accepted. Restricted-directory dialogs and
+         * permission requests made later by the page are not affected.
+         * @experimental
+         */
+        handleFileChooser(params: Protocol.Page.HandleFileChooserRequest): Promise<{id: number, result: void, sessionId: string}>;
+
+        /**
          * Enable/disable prerendering manually.
          * 
          * This command is a short-term solution for https://crbug.com/1440085.
