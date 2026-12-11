@@ -1,7 +1,110 @@
 
 
+## Roll protocol to r1769413 — _2026-12-11T04:33:22.000Z_
+######  Diff: [`b93c739...1a4667c`](https://github.com/ChromeDevTools/devtools-protocol/compare/b93c739...1a4667c)
+
+```diff
+@@ domains/Audits.pdl:814 @@ experimental domain Audits
+       # The frame that declared the rejected tools.
+       Page.FrameId frameId
+ 
++  # Identifies which Built-in AI API reported a BuiltInAIIssue.
++  type BuiltInAIApi extends string
++    enum
++      # The Translator API.
++      Translator
++      # The Language Detector API.
++      LanguageDetector
++      # The Prompt / Language Model API.
++      LanguageModel
++      # The Summarizer API.
++      Summarizer
++      # The Writer API.
++      Writer
++      # The Rewriter API.
++      Rewriter
++      # The Proofreader API.
++      Proofreader
++
++  # Represents the reason a Built-in AI API operation failed.
++  type BuiltInAIIssueReason extends string
++    enum
++      # One or both requested languages, or the requested pair, are unsupported.
++      UnsupportedLanguage
++      # The device does not meet hardware, memory, or platform requirements.
++      UnsupportedDevice
++      # The Built-in AI API is disabled by enterprise policy.
++      DisallowedByPolicy
++      # The calling context uses a storage partition that does not support
++      # on-device AI.
++      InvalidStoragePartition
++      # Downloading a required model or language pack requires network access,
++      # but the device is offline.
++      Offline
++      # Downloading a required model or language pack was blocked because Data
++      # Saver is enabled on a metered network.
++      DataSaverEnabled
++      # Downloading a required model or language pack was blocked on a metered
++      # network.
++      MeteredConnectionBlocked
++      # Downloading or installing a required model, library, or language pack
++      # failed.
++      DownloadFailed
++      # Available disk space is below the threshold required to download or
++      # install the model or language pack.
++      InsufficientDiskSpace
++      # Installing the required language packs would exceed the limit on total
++      # installed language packs.
++      LanguagePackLimitExceeded
++      # The browser reached the limit on concurrent on-device AI service
++      # processes or pending creation tasks.
++      ServiceLimitExceeded
++      # The on-device AI engine failed to load or initialize (covers invalid
++      # binary or version, missing ABI symbols, initialization failure,
++      # session or translator creation failure, and service crashes).
++      InitializationFailed
++
++  # This issue reports a failure from a Built-in AI API.
++  type BuiltInAIIssueDetails extends object
++    properties
++      # The Built-in AI API that reported this issue.
++      BuiltInAIApi api
++      # Specific failure category for the Built-in AI operation.
++      BuiltInAIIssueReason reason
++      # The requested BCP 47 source language tag. Omitted for APIs without
++      # language pairs or when empty.
++      optional string sourceLanguage
++      # The requested BCP 47 target language tag. Omitted for APIs without
++      # language pairs or when empty.
++      optional string targetLanguage
++      # The JavaScript source location where the Built-in AI call originated.
++      # Omitted when the call stack location is unavailable or incomplete
++      # (no valid 1-based line and column).
++      optional SourceCodeLocation sourceCodeLocation
++
+   # A unique identifier for the type of issue. Each type may use one of the
+   # optional fields in InspectorIssueDetails to convey more specific
+   # information about the kind of issue.
+@@ -853,6 +927,7 @@ experimental domain Audits
+       WebInstallIssue
+       ViewportFitCoverMissingSafeAreaInsetTopIssue
+       WebMCPToolRejectionIssue
++      BuiltInAIIssue
+ 
+   # This struct holds a list of optional fields with additional information
+   # specific to the kind of issue. When adding a new issue code, please also
+@@ -892,6 +967,7 @@ experimental domain Audits
+       optional WebInstallIssueDetails webInstallIssueDetails
+       optional ViewportFitCoverMissingSafeAreaInsetTopIssueDetails viewportFitCoverMissingSafeAreaInsetTopIssueDetails
+       optional WebMCPToolRejectionIssueDetails webMCPToolRejectionIssueDetails
++      optional BuiltInAIIssueDetails builtInAIIssueDetails
+ 
+   # A unique id for a DevTools inspector issue. Allows other entities (e.g.
+   # exceptions, CDP message, console messages, etc.) to reference an issue.
+```
+
 ## Roll protocol to r1768055 — _2026-12-10T04:33:43.000Z_
-######  Diff: [`a1e558d...f88c18a`](https://github.com/ChromeDevTools/devtools-protocol/compare/a1e558d...f88c18a)
+######  Diff: [`a1e558d...b93c739`](https://github.com/ChromeDevTools/devtools-protocol/compare/a1e558d...b93c739)
 
 ```diff
 @@ domains/Network.pdl:2260 @@ domain Network
@@ -43022,41 +43125,4 @@ index 8dad9c98..ee14676c 100644
  
    # A unique id for a DevTools inspector issue. Allows other entities (e.g.
    # exceptions, CDP message, console messages, etc.) to reference an issue.
-```
-
-## Roll protocol to r1289136 — _2024-04-18T04:26:02.000Z_
-######  Diff: [`e52e967...385db00`](https://github.com/ChromeDevTools/devtools-protocol/compare/e52e967...385db00)
-
-```diff
-@@ browser_protocol.pdl:1059 @@ experimental domain Audits
-     parameters
-       InspectorIssue issue
- 
-+# Defines commands and events for browser extensions. Available if the client
-+# is connected using the --remote-debugging-pipe flag and
-+# the --enable-unsafe-extension-debugging flag is set.
-+experimental domain Extensions
-+  # Installs an unpacked extension from the filesystem similar to
-+  # --load-extension CLI flags. Returns extension ID once the extension
-+  # has been installed.
-+  command loadUnpacked
-+    parameters
-+      # Absolute file path.
-+      string path
-+    returns
-+      # Extension id.
-+      string id
-+
- # Defines commands and events for Autofill.
- experimental domain Autofill
-   type CreditCard extends object
-@@ -8440,7 +8455,7 @@ domain Page
-   #   This API always waits for the manifest to be loaded.
-   #   If manifestId is provided, and it does not match the manifest of the
-   #     current document, this API errors out.
--  #   If there isn’t a loaded page, this API errors out immediately.
-+  #   If there is not a loaded page, this API errors out immediately.
-   command getAppManifest
-     parameters
-       optional string manifestId
 ```

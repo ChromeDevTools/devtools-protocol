@@ -4159,11 +4159,51 @@ export namespace Protocol {
         }
 
         /**
+         * Identifies which Built-in AI API reported a BuiltInAIIssue.
+         */
+        export type BuiltInAIApi = ('Translator' | 'LanguageDetector' | 'LanguageModel' | 'Summarizer' | 'Writer' | 'Rewriter' | 'Proofreader');
+
+        /**
+         * Represents the reason a Built-in AI API operation failed.
+         */
+        export type BuiltInAIIssueReason = ('UnsupportedLanguage' | 'UnsupportedDevice' | 'DisallowedByPolicy' | 'InvalidStoragePartition' | 'Offline' | 'DataSaverEnabled' | 'MeteredConnectionBlocked' | 'DownloadFailed' | 'InsufficientDiskSpace' | 'LanguagePackLimitExceeded' | 'ServiceLimitExceeded' | 'InitializationFailed');
+
+        /**
+         * This issue reports a failure from a Built-in AI API.
+         */
+        export interface BuiltInAIIssueDetails {
+            /**
+             * The Built-in AI API that reported this issue.
+             */
+            api: BuiltInAIApi;
+            /**
+             * Specific failure category for the Built-in AI operation.
+             */
+            reason: BuiltInAIIssueReason;
+            /**
+             * The requested BCP 47 source language tag. Omitted for APIs without
+             * language pairs or when empty.
+             */
+            sourceLanguage?: string;
+            /**
+             * The requested BCP 47 target language tag. Omitted for APIs without
+             * language pairs or when empty.
+             */
+            targetLanguage?: string;
+            /**
+             * The JavaScript source location where the Built-in AI call originated.
+             * Omitted when the call stack location is unavailable or incomplete
+             * (no valid 1-based line and column).
+             */
+            sourceCodeLocation?: SourceCodeLocation;
+        }
+
+        /**
          * A unique identifier for the type of issue. Each type may use one of the
          * optional fields in InspectorIssueDetails to convey more specific
          * information about the kind of issue.
          */
-        export type InspectorIssueCode = ('CookieIssue' | 'MixedContentIssue' | 'BlockedByResponseIssue' | 'HeavyAdIssue' | 'ContentSecurityPolicyIssue' | 'SharedArrayBufferIssue' | 'CorsIssue' | 'QuirksModeIssue' | 'PartitioningBlobURLIssue' | 'NavigatorUserAgentIssue' | 'GenericIssue' | 'DeprecationIssue' | 'ClientHintIssue' | 'FederatedAuthRequestIssue' | 'BounceTrackingIssue' | 'CookieDeprecationMetadataIssue' | 'StylesheetLoadingIssue' | 'FederatedAuthUserInfoRequestIssue' | 'PropertyRuleIssue' | 'SharedDictionaryIssue' | 'ElementAccessibilityIssue' | 'SRIMessageSignatureIssue' | 'UnencodedDigestIssue' | 'ConnectionAllowlistIssue' | 'UserReidentificationIssue' | 'PermissionElementIssue' | 'PerformanceIssue' | 'SelectivePermissionsInterventionIssue' | 'EmailVerificationRequestIssue' | 'LazyLoadImageIssue' | 'WebInstallIssue' | 'ViewportFitCoverMissingSafeAreaInsetTopIssue' | 'WebMCPToolRejectionIssue');
+        export type InspectorIssueCode = ('CookieIssue' | 'MixedContentIssue' | 'BlockedByResponseIssue' | 'HeavyAdIssue' | 'ContentSecurityPolicyIssue' | 'SharedArrayBufferIssue' | 'CorsIssue' | 'QuirksModeIssue' | 'PartitioningBlobURLIssue' | 'NavigatorUserAgentIssue' | 'GenericIssue' | 'DeprecationIssue' | 'ClientHintIssue' | 'FederatedAuthRequestIssue' | 'BounceTrackingIssue' | 'CookieDeprecationMetadataIssue' | 'StylesheetLoadingIssue' | 'FederatedAuthUserInfoRequestIssue' | 'PropertyRuleIssue' | 'SharedDictionaryIssue' | 'ElementAccessibilityIssue' | 'SRIMessageSignatureIssue' | 'UnencodedDigestIssue' | 'ConnectionAllowlistIssue' | 'UserReidentificationIssue' | 'PermissionElementIssue' | 'PerformanceIssue' | 'SelectivePermissionsInterventionIssue' | 'EmailVerificationRequestIssue' | 'LazyLoadImageIssue' | 'WebInstallIssue' | 'ViewportFitCoverMissingSafeAreaInsetTopIssue' | 'WebMCPToolRejectionIssue' | 'BuiltInAIIssue');
 
         /**
          * This struct holds a list of optional fields with additional information
@@ -4207,6 +4247,7 @@ export namespace Protocol {
             webInstallIssueDetails?: WebInstallIssueDetails;
             viewportFitCoverMissingSafeAreaInsetTopIssueDetails?: ViewportFitCoverMissingSafeAreaInsetTopIssueDetails;
             webMCPToolRejectionIssueDetails?: WebMCPToolRejectionIssueDetails;
+            builtInAIIssueDetails?: BuiltInAIIssueDetails;
         }
 
         /**
