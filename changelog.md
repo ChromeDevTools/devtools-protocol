@@ -1,7 +1,22 @@
 
 
+## Roll protocol to r1770789 — _2026-12-12T04:32:09.000Z_
+######  Diff: [`7f6ee20...479abd8`](https://github.com/ChromeDevTools/devtools-protocol/compare/7f6ee20...479abd8)
+
+```diff
+@@ domains/Network.pdl:2112 @@ domain Network
+       AttestationSigningError
+       FederatedRegistrationRedirected
+       CrossSiteRefreshSessionConfig
++      PreProvisionedKeyInUse
++      PreProvisionedKeyDeletedDuringRegistration
+   # LINT.ThenChange(//content/browser/devtools/protocol/network_handler.cc:DeviceBoundSessionFetchResult)
+ 
+   # Details about a failed device bound session network request.
+```
+
 ## Roll protocol to r1769413 — _2026-12-11T04:33:22.000Z_
-######  Diff: [`b93c739...1a4667c`](https://github.com/ChromeDevTools/devtools-protocol/compare/b93c739...1a4667c)
+######  Diff: [`b93c739...7f6ee20`](https://github.com/ChromeDevTools/devtools-protocol/compare/b93c739...7f6ee20)
 
 ```diff
 @@ domains/Audits.pdl:814 @@ experimental domain Audits
@@ -43058,71 +43073,4 @@ index 8dad9c98..ee14676c 100644
  
    # Types of not restored reasons for back-forward cache.
    experimental type BackForwardCacheNotRestoredReasonType extends string
-```
-
-## Roll protocol to r1291694 — _2024-04-24T04:26:06.000Z_
-######  Diff: [`385db00...a85be37`](https://github.com/ChromeDevTools/devtools-protocol/compare/385db00...a85be37)
-
-```diff
-@@ browser_protocol.pdl:741 @@ experimental domain Audits
-       NoRegisterOsSourceHeader
-       NoRegisterOsTriggerHeader
- 
-+  type SharedDictionaryError extends string
-+    enum
-+      UseErrorCrossOriginNoCorsRequest
-+      UseErrorDictionaryLoadFailure
-+      UseErrorMatchingDictionaryNotUsed
-+      UseErrorUnexpectedContentDictionaryHeader
-+      WriteErrorCossOriginNoCorsRequest
-+      WriteErrorDisallowedBySettings
-+      WriteErrorExpiredResponse
-+      WriteErrorFeatureDisabled
-+      WriteErrorInsufficientResources
-+      WriteErrorInvalidMatchField
-+      WriteErrorInvalidStructuredHeader
-+      WriteErrorNavigationRequest
-+      WriteErrorNoMatchField
-+      WriteErrorNonListMatchDestField
-+      WriteErrorNonSecureContext
-+      WriteErrorNonStringIdField
-+      WriteErrorNonStringInMatchDestList
-+      WriteErrorNonStringMatchField
-+      WriteErrorNonTokenTypeField
-+      WriteErrorRequestAborted
-+      WriteErrorShuttingDown
-+      WriteErrorTooLongIdField
-+      WriteErrorUnsupportedType
-+
-   # Details for issues around "Attribution Reporting API" usage.
-   # Explainer: https://github.com/WICG/attribution-reporting-api
-   type AttributionReportingIssueDetails extends object
-@@ -767,6 +793,11 @@ experimental domain Audits
-       string url
-       optional SourceCodeLocation location
- 
-+  type SharedDictionaryIssueDetails extends object
-+    properties
-+      SharedDictionaryError sharedDictionaryError
-+      AffectedRequest request
-+
-   type GenericIssueErrorType extends string
-     enum
-       CrossOriginPortalPostMessageError
-@@ -972,6 +1003,7 @@ experimental domain Audits
-       StylesheetLoadingIssue
-       FederatedAuthUserInfoRequestIssue
-       PropertyRuleIssue
-+      SharedDictionaryIssue
- 
-   # This struct holds a list of optional fields with additional information
-   # specific to the kind of issue. When adding a new issue code, please also
-@@ -998,6 +1030,7 @@ experimental domain Audits
-       optional StylesheetLoadingIssueDetails stylesheetLoadingIssueDetails
-       optional PropertyRuleIssueDetails propertyRuleIssueDetails
-       optional FederatedAuthUserInfoRequestIssueDetails federatedAuthUserInfoRequestIssueDetails
-+      optional SharedDictionaryIssueDetails sharedDictionaryIssueDetails
- 
-   # A unique id for a DevTools inspector issue. Allows other entities (e.g.
-   # exceptions, CDP message, console messages, etc.) to reference an issue.
 ```

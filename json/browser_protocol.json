@@ -18490,7 +18490,9 @@
                         "AttestationCertificationError",
                         "AttestationSigningError",
                         "FederatedRegistrationRedirected",
-                        "CrossSiteRefreshSessionConfig"
+                        "CrossSiteRefreshSessionConfig",
+                        "PreProvisionedKeyInUse",
+                        "PreProvisionedKeyDeletedDuringRegistration"
                     ]
                 },
                 {
