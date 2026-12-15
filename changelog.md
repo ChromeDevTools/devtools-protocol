@@ -1,7 +1,64 @@
 
 
+## Roll protocol to r1772697 — _2026-12-15T04:38:39.000Z_
+######  Diff: [`1b97eb9...798ebb4`](https://github.com/ChromeDevTools/devtools-protocol/compare/1b97eb9...798ebb4)
+
+```diff
+@@ domains/Audits.pdl:681 @@ experimental domain Audits
+       # The value of the property rule property that failed to parse
+       optional string propertyValue
+ 
+-  type UserReidentificationIssueType extends string
+-    enum
+-      BlockedFrameNavigation
+-      BlockedSubresource
+-      NoisedCanvasReadback
+-
+-  # This issue warns about uses of APIs that may be considered misuse to
+-  # re-identify users.
+-  type UserReidentificationIssueDetails extends object
+-    properties
+-      UserReidentificationIssueType type
+-      # Applies to BlockedFrameNavigation and BlockedSubresource issue types.
+-      optional AffectedRequest request
+-      # Applies to NoisedCanvasReadback issue type.
+-      optional SourceCodeLocation sourceCodeLocation
+-
+   type PermissionElementIssueType extends string
+     enum
+       InvalidType
+@@ -918,7 +902,6 @@ experimental domain Audits
+       SRIMessageSignatureIssue
+       UnencodedDigestIssue
+       ConnectionAllowlistIssue
+-      UserReidentificationIssue
+       PermissionElementIssue
+       PerformanceIssue
+       SelectivePermissionsInterventionIssue
+@@ -958,7 +941,6 @@ experimental domain Audits
+       optional SRIMessageSignatureIssueDetails sriMessageSignatureIssueDetails
+       optional UnencodedDigestIssueDetails unencodedDigestIssueDetails
+       optional ConnectionAllowlistIssueDetails connectionAllowlistIssueDetails
+-      optional UserReidentificationIssueDetails userReidentificationIssueDetails
+       optional PermissionElementIssueDetails permissionElementIssueDetails
+       optional PerformanceIssueDetails performanceIssueDetails
+       optional SelectivePermissionsInterventionIssueDetails selectivePermissionsInterventionIssueDetails
+diff --git a/pdl/domains/Network.pdl b/pdl/domains/Network.pdl
+index 4c9c0f5b..4b31df42 100644
+--- a/pdl/domains/Network.pdl
++++ b/pdl/domains/Network.pdl
+@@ -2114,6 +2114,7 @@ domain Network
+       CrossSiteRefreshSessionConfig
+       PreProvisionedKeyInUse
+       PreProvisionedKeyDeletedDuringRegistration
++      CrossSiteRegistrationSessionConfig
+   # LINT.ThenChange(//content/browser/devtools/protocol/network_handler.cc:DeviceBoundSessionFetchResult)
+ 
+   # Details about a failed device bound session network request.
+```
+
 ## Roll protocol to r1770789 — _2026-12-12T04:32:09.000Z_
-######  Diff: [`7f6ee20...479abd8`](https://github.com/ChromeDevTools/devtools-protocol/compare/7f6ee20...479abd8)
+######  Diff: [`7f6ee20...1b97eb9`](https://github.com/ChromeDevTools/devtools-protocol/compare/7f6ee20...1b97eb9)
 
 ```diff
 @@ domains/Network.pdl:2112 @@ domain Network
@@ -43038,39 +43095,4 @@ index 8dad9c98..ee14676c 100644
 +  command uninstall
 +    parameters
 +      string manifestId
-```
-
-## Roll protocol to r1292262 — _2024-04-25T04:26:20.000Z_
-######  Diff: [`a85be37...551dc5e`](https://github.com/ChromeDevTools/devtools-protocol/compare/a85be37...551dc5e)
-
-```diff
-@@ browser_protocol.pdl:3132 @@ domain DOM
-       # NodeIds of top layer elements
-       array of NodeId nodeIds
- 
-+  # Returns the NodeId of the matched element according to certain relations.
-+  experimental command getElementByRelation
-+    parameters
-+      # Id of the node from which to query the relation.
-+      NodeId nodeId
-+      # Type of relation to get.
-+      enum relation
-+        # Get the popover target for a given element. In this case, this given
-+        # element can only be an HTMLFormControlElement (<input>, <button>).
-+        PopoverTarget
-+    returns
-+      # NodeId of the element matching the queried relation.
-+      NodeId nodeId
-+
-   # Re-does the last undone action.
-   experimental command redo
- 
-@@ -9267,6 +9281,7 @@ domain Page
-       EmbedderExtensionMessaging
-       EmbedderExtensionMessagingForOpenPort
-       EmbedderExtensionSentMessageToCachedFrame
-+      RequestedByWebViewClient
- 
-   # Types of not restored reasons for back-forward cache.
-   experimental type BackForwardCacheNotRestoredReasonType extends string
 ```

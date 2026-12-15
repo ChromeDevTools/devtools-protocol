@@ -2305,38 +2305,6 @@
                     ]
                 },
                 {
-                    "id": "UserReidentificationIssueType",
-                    "type": "string",
-                    "enum": [
-                        "BlockedFrameNavigation",
-                        "BlockedSubresource",
-                        "NoisedCanvasReadback"
-                    ]
-                },
-                {
-                    "id": "UserReidentificationIssueDetails",
-                    "description": "This issue warns about uses of APIs that may be considered misuse to\nre-identify users.",
-                    "type": "object",
-                    "properties": [
-                        {
-                            "name": "type",
-                            "$ref": "UserReidentificationIssueType"
-                        },
-                        {
-                            "name": "request",
-                            "description": "Applies to BlockedFrameNavigation and BlockedSubresource issue types.",
-                            "optional": true,
-                            "$ref": "AffectedRequest"
-                        },
-                        {
-                            "name": "sourceCodeLocation",
-                            "description": "Applies to NoisedCanvasReadback issue type.",
-                            "optional": true,
-                            "$ref": "SourceCodeLocation"
-                        }
-                    ]
-                },
-                {
                     "id": "PermissionElementIssueType",
                     "type": "string",
                     "enum": [
@@ -2640,7 +2608,6 @@
                         "SRIMessageSignatureIssue",
                         "UnencodedDigestIssue",
                         "ConnectionAllowlistIssue",
-                        "UserReidentificationIssue",
                         "PermissionElementIssue",
                         "PerformanceIssue",
                         "SelectivePermissionsInterventionIssue",
@@ -2777,11 +2744,6 @@
                             "name": "connectionAllowlistIssueDetails",
                             "optional": true,
                             "$ref": "ConnectionAllowlistIssueDetails"
-                        },
-                        {
-                            "name": "userReidentificationIssueDetails",
-                            "optional": true,
-                            "$ref": "UserReidentificationIssueDetails"
                         },
                         {
                             "name": "permissionElementIssueDetails",
@@ -18492,7 +18454,8 @@
                         "FederatedRegistrationRedirected",
                         "CrossSiteRefreshSessionConfig",
                         "PreProvisionedKeyInUse",
-                        "PreProvisionedKeyDeletedDuringRegistration"
+                        "PreProvisionedKeyDeletedDuringRegistration",
+                        "CrossSiteRegistrationSessionConfig"
                     ]
                 },
                 {
