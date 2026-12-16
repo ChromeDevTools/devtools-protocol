@@ -1,7 +1,64 @@
 
 
+## Roll protocol to r1774225 — _2026-12-16T04:27:52.000Z_
+######  Diff: [`2d1fb85...d65435a`](https://github.com/ChromeDevTools/devtools-protocol/compare/2d1fb85...d65435a)
+
+```diff
+@@ domains/Page.pdl:645 @@ domain Page
+       # ContentSecurityPolicy object. The change takes effect on subsequent
+       # navigations when a new window context is created.
+       optional string contentSecurityPolicy
++      # If true, creates a sandbox world instead of a regular isolated world.
++      # This parameter is a prototype.
++      # The global object of a sandbox world is a plain object. It has the
++      # ECMAScript built-ins, `console`, and a `document` property. `document` is
++      # a read-only view of the DOM of the main world. The world has no `window`,
++      # no other Web API, and no network access.
++      # Each call creates a new world. The command fails if `grantUniveralAccess`
++      # is true or if `contentSecurityPolicy` is set.
++      # `Runtime.executionContextCreated` reports the world with `auxData.type`
++      # equal to `sandbox`.
++      # A navigation that creates a new window destroys the world. The client
++      # must then create the world again.
++      experimental optional boolean sandboxWorld
+     returns
+       # Execution context of the isolated world.
+       Runtime.ExecutionContextId executionContextId
+diff --git a/pdl/domains/SystemInfo.pdl b/pdl/domains/SystemInfo.pdl
+index 021aa2c0..492529c8 100644
+--- a/pdl/domains/SystemInfo.pdl
++++ b/pdl/domains/SystemInfo.pdl
+@@ -101,6 +101,13 @@ experimental domain SystemInfo
+       # process since the process start.
+       number cpuTime
+ 
++  # Scrollbar type of `Emulation.setDeviceMetricsOverride`.
++  type ScrollbarType extends string
++    enum
++      overlay
++      classic
++      default
++
+   # Returns information about the system.
+   command getInfo
+     returns
+@@ -123,6 +130,12 @@ experimental domain SystemInfo
+     returns
+       boolean featureEnabled
+ 
++  # Returns the scrollbar types that `Emulation.setDeviceMetricsOverride`
++  # supports on this platform.
++  command getSupportedScrollbarTypes
++    returns
++      array of ScrollbarType scrollbarTypes
++
+   # Returns information about all running processes.
+   command getProcessInfo
+     returns
+```
+
 ## Roll protocol to r1772697 — _2026-12-15T04:38:39.000Z_
-######  Diff: [`1b97eb9...798ebb4`](https://github.com/ChromeDevTools/devtools-protocol/compare/1b97eb9...798ebb4)
+######  Diff: [`1b97eb9...2d1fb85`](https://github.com/ChromeDevTools/devtools-protocol/compare/1b97eb9...2d1fb85)
 
 ```diff
 @@ domains/Audits.pdl:681 @@ experimental domain Audits
@@ -43027,72 +43084,4 @@ index 8dad9c98..ee14676c 100644
    # signing key must correspond to manifest_id. If Chrome is not in IWA dev
    # mode, the installation will fail, regardless of the state of the allowlist.
    command install
-```
-
-## Roll protocol to r1294156 — _2024-04-30T04:26:41.000Z_
-######  Diff: [`551dc5e...b80715b`](https://github.com/ChromeDevTools/devtools-protocol/compare/551dc5e...b80715b)
-
-```diff
-@@ browser_protocol.pdl:5864 @@ domain Network
- 
-   experimental type ServiceWorkerRouterInfo extends object
-     properties
--      integer ruleIdMatched
--      ServiceWorkerRouterSource matchedSourceType
-+      # ID of the rule matched. If there is a matched rule, this field will
-+      # be set, otherwiser no value will be set.
-+      optional integer ruleIdMatched
-+      # The router source of the matched rule. If there is a matched rule, this
-+      # field will be set, otherwise no value will be set.
-+      optional ServiceWorkerRouterSource matchedSourceType
- 
-   # HTTP response data.
-   type Response extends object
-@@ -5904,7 +5908,10 @@ domain Network
-       optional boolean fromPrefetchCache
-       # Specifies that the request was served from the prefetch cache.
-       optional boolean fromEarlyHints
--      # Information about how Service Worker Static Router was used.
-+      # Information about how ServiceWorker Static Router API was used. If this
-+      # field is set with `matchedSourceType` field, a matching rule is found.
-+      # If this field is set without `matchedSource`, no matching rule is found.
-+      # Otherwise, the API is not used.
-       experimental optional ServiceWorkerRouterInfo serviceWorkerRouterInfo
-       # Total number of bytes received for this request so far.
-       number encodedDataLength
-@@ -7918,9 +7925,7 @@ domain Page
-       vertical-scroll
-       web-printing
-       web-share
--      # Alias for 'window-placement' (crbug.com/1328581).
-       window-management
--      window-placement
-       xr-spatial-tracking
- 
-   # Reason for a permissions policy feature to be disabled.
-@@ -12343,3 +12348,24 @@ experimental domain PWA
-       integer badgeCount
-       array of FileHandler fileHandlers
- 
-+  # Installs the given manifest identity, optionally using the given install_url
-+  # or IWA bundle location.
-+  #
-+  # TODO(crbug.com/337872319) Support IWA to meet the following specific
-+  # requirement.
-+  # IWA-specific install description: If the manifest_id is isolated-app://,
-+  # install_url_or_bundle_url is required, and can be either an http(s) URL or
-+  # file:// URL pointing to a signed web bundle (.swbn). The .swbn file’s
-+  # signing key must correspond to manifest_id. If Chrome is not in IWA dev
-+  # mode, the installation will fail, regardless of the state of the allowlist.
-+  command install
-+    parameters
-+      string manifestId
-+      # The location of the app or bundle overriding the one derived from the
-+      # manifestId.
-+      optional string installUrlOrBundleUrl
-+
-+  # Uninstals the given manifest_id and closes any opened app windows.
-+  command uninstall
-+    parameters
-+      string manifestId
 ```

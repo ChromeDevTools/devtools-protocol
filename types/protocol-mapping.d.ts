@@ -6007,6 +6007,14 @@ export namespace ProtocolMapping {
             returnType: Protocol.SystemInfo.GetFeatureStateResponse;
         };
         /**
+         * Returns the scrollbar types that `Emulation.setDeviceMetricsOverride`
+         * supports on this platform.
+         */
+        'SystemInfo.getSupportedScrollbarTypes': {
+            paramsType: [];
+            returnType: Protocol.SystemInfo.GetSupportedScrollbarTypesResponse;
+        };
+        /**
          * Returns information about all running processes.
          */
         'SystemInfo.getProcessInfo': {

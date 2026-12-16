@@ -5085,6 +5085,12 @@ export namespace ProtocolProxyApi {
         getFeatureState(params: Protocol.SystemInfo.GetFeatureStateRequest): Promise<Protocol.SystemInfo.GetFeatureStateResponse>;
 
         /**
+         * Returns the scrollbar types that `Emulation.setDeviceMetricsOverride`
+         * supports on this platform.
+         */
+        getSupportedScrollbarTypes(): Promise<Protocol.SystemInfo.GetSupportedScrollbarTypesResponse>;
+
+        /**
          * Returns information about all running processes.
          */
         getProcessInfo(): Promise<Protocol.SystemInfo.GetProcessInfoResponse>;
