@@ -1,7 +1,43 @@
 
 
+## Roll protocol to r1775685 — _2026-12-17T04:27:36.000Z_
+######  Diff: [`424934d...95fa183`](https://github.com/ChromeDevTools/devtools-protocol/compare/424934d...95fa183)
+
+```diff
+@@ domains/Audits.pdl:398 @@ experimental domain Audits
+       ResponseWasBlockedByORB
+       NavigationEntryMarkedSkippable
+       BackUINavigationWouldSkipAd
++      AdScriptMainFrameNavigation
+       AutofillAndManualTextPolicyControlledFeaturesInfo
+       AutofillPolicyControlledFeatureInfo
+       ManualTextPolicyControlledFeatureInfo
+@@ -417,6 +418,7 @@ experimental domain Audits
+       optional DOM.BackendNodeId violatingNodeId
+       optional string violatingNodeAttribute
+       optional AffectedRequest request
++      optional SourceCodeLocation sourceCodeLocation
+ 
+   # This issue tracks information needed to print a deprecation message.
+   # https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/frame/third_party/blink/renderer/core/frame/deprecation/README.md
+diff --git a/pdl/domains/Overlay.pdl b/pdl/domains/Overlay.pdl
+index f56926a2..82b43007 100644
+--- a/pdl/domains/Overlay.pdl
++++ b/pdl/domains/Overlay.pdl
+@@ -554,6 +554,9 @@ experimental domain Overlay
+     parameters
+       # Id of the node to inspect.
+       DOM.BackendNodeId backendNodeId
++      # Bit field representing pressed modifier keys. Alt=1, Ctrl=2, Meta/Command=4, Shift=8.
++      # Omitted when inspection is not triggered by an input event.
++      optional integer modifiers
+ 
+   # Fired when the node should be highlighted. This happens after call to `setInspectMode`.
+   event nodeHighlightRequested
+```
+
 ## Roll protocol to r1774225 — _2026-12-16T04:27:52.000Z_
-######  Diff: [`2d1fb85...d65435a`](https://github.com/ChromeDevTools/devtools-protocol/compare/2d1fb85...d65435a)
+######  Diff: [`2d1fb85...424934d`](https://github.com/ChromeDevTools/devtools-protocol/compare/2d1fb85...424934d)
 
 ```diff
 @@ domains/Page.pdl:645 @@ domain Page
@@ -43069,19 +43105,4 @@ index 8dad9c98..ee14676c 100644
  
    # Disables network tracking, prevents network events from being sent to the client.
    command disable
-```
-
-## Roll protocol to r1294763 — _2024-05-01T04:26:34.000Z_
-######  Diff: [`b80715b...b717085`](https://github.com/ChromeDevTools/devtools-protocol/compare/b80715b...b717085)
-
-```diff
-@@ browser_protocol.pdl:12355 @@ experimental domain PWA
-   # requirement.
-   # IWA-specific install description: If the manifest_id is isolated-app://,
-   # install_url_or_bundle_url is required, and can be either an http(s) URL or
--  # file:// URL pointing to a signed web bundle (.swbn). The .swbn file’s
-+  # file:// URL pointing to a signed web bundle (.swbn). The .swbn file's
-   # signing key must correspond to manifest_id. If Chrome is not in IWA dev
-   # mode, the installation will fail, regardless of the state of the allowlist.
-   command install
 ```

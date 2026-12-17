@@ -1869,6 +1869,7 @@
                         "ResponseWasBlockedByORB",
                         "NavigationEntryMarkedSkippable",
                         "BackUINavigationWouldSkipAd",
+                        "AdScriptMainFrameNavigation",
                         "AutofillAndManualTextPolicyControlledFeaturesInfo",
                         "AutofillPolicyControlledFeatureInfo",
                         "ManualTextPolicyControlledFeatureInfo",
@@ -1909,6 +1910,11 @@
                             "name": "request",
                             "optional": true,
                             "$ref": "AffectedRequest"
+                        },
+                        {
+                            "name": "sourceCodeLocation",
+                            "optional": true,
+                            "$ref": "SourceCodeLocation"
                         }
                     ]
                 },
@@ -21857,6 +21863,12 @@
                             "name": "backendNodeId",
                             "description": "Id of the node to inspect.",
                             "$ref": "DOM.BackendNodeId"
+                        },
+                        {
+                            "name": "modifiers",
+                            "description": "Bit field representing pressed modifier keys. Alt=1, Ctrl=2, Meta/Command=4, Shift=8.\nOmitted when inspection is not triggered by an input event.",
+                            "optional": true,
+                            "type": "integer"
                         }
                     ]
                 },
