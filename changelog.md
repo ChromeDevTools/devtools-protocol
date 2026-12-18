@@ -1,7 +1,21 @@
 
 
+## Roll protocol to r1777173 — _2026-12-18T04:28:51.000Z_
+######  Diff: [`977f456...f103b17`](https://github.com/ChromeDevTools/devtools-protocol/compare/977f456...f103b17)
+
+```diff
+@@ domains/Audits.pdl:408 @@ experimental domain Audits
+       FormModelContextRequiredParameterMissingName
+       FormModelContextParameterMissingName
+       GeolocationPromptWithoutUserGesture
++      InterestForOnPopoverInvoker
+ 
+   # Depending on the concrete errorType, different properties are set.
+   type GenericIssueDetails extends object
+```
+
 ## Roll protocol to r1775685 — _2026-12-17T04:27:36.000Z_
-######  Diff: [`424934d...95fa183`](https://github.com/ChromeDevTools/devtools-protocol/compare/424934d...95fa183)
+######  Diff: [`424934d...977f456`](https://github.com/ChromeDevTools/devtools-protocol/compare/424934d...977f456)
 
 ```diff
 @@ domains/Audits.pdl:398 @@ experimental domain Audits
