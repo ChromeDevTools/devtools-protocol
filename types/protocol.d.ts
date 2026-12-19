@@ -4149,7 +4149,7 @@ export namespace Protocol {
         /**
          * Represents the reason a Built-in AI API operation failed.
          */
-        export type BuiltInAIIssueReason = ('UnsupportedLanguage' | 'UnsupportedDevice' | 'DisallowedByPolicy' | 'InvalidStoragePartition' | 'Offline' | 'DataSaverEnabled' | 'MeteredConnectionBlocked' | 'DownloadFailed' | 'InsufficientDiskSpace' | 'LanguagePackLimitExceeded' | 'ServiceLimitExceeded' | 'InitializationFailed');
+        export type BuiltInAIIssueReason = ('UnsupportedLanguage' | 'UnsupportedDevice' | 'DisallowedByPolicy' | 'InvalidStoragePartition' | 'Offline' | 'DataSaverEnabled' | 'MeteredConnectionBlocked' | 'DownloadFailed' | 'InsufficientDiskSpace' | 'LanguagePackLimitExceeded' | 'ServiceLimitExceeded' | 'InitializationFailed' | 'DisabledByUserSetting' | 'ModelNotAvailable');
 
         /**
          * This issue reports a failure from a Built-in AI API.
@@ -4802,18 +4802,22 @@ export namespace Protocol {
         export interface Bounds {
             /**
              * The offset from the left edge of the screen to the window in pixels.
+             * Must be between -10000000 and 10000000.
              */
             left?: integer;
             /**
              * The offset from the top edge of the screen to the window in pixels.
+             * Must be between -10000000 and 10000000.
              */
             top?: integer;
             /**
-             * The window width in pixels.
+             * The window width in pixels. Must be between 0 and 131072, and
+             * width * height must not exceed 268435456.
              */
             width?: integer;
             /**
-             * The window height in pixels.
+             * The window height in pixels. Must be between 0 and 131072, and
+             * width * height must not exceed 268435456.
              */
             height?: integer;
             /**
@@ -5132,12 +5136,14 @@ export namespace Protocol {
             windowId: WindowID;
             /**
              * The window contents width in DIP. Assumes current width if omitted.
-             * Must be specified if 'height' is omitted.
+             * Must be specified if 'height' is omitted. Must be between 1 and 131072,
+             * and width * height must not exceed 268435456.
              */
             width?: integer;
             /**
              * The window contents height in DIP. Assumes current height if omitted.
-             * Must be specified if 'width' is omitted.
+             * Must be specified if 'width' is omitted. Must be between 1 and 131072,
+             * and width * height must not exceed 268435456.
              */
             height?: integer;
         }
@@ -10293,26 +10299,30 @@ export namespace Protocol {
         export interface AddScreenRequest {
             /**
              * Offset of the left edge of the screen in pixels.
+             * Must be between -10000000 and 10000000.
              */
             left: integer;
             /**
              * Offset of the top edge of the screen in pixels.
+             * Must be between -10000000 and 10000000.
              */
             top: integer;
             /**
-             * The width of the screen in pixels.
+             * The width of the screen in pixels. Must be between 1 and 16384.
              */
             width: integer;
             /**
-             * The height of the screen in pixels.
+             * The height of the screen in pixels. Must be between 1 and 16384.
              */
             height: integer;
             /**
              * Specifies the screen's work area. Default is entire screen.
+             * Inset values must be between 0 and 16384 and leave a non-empty work area.
              */
             workAreaInsets?: WorkAreaInsets;
             /**
              * Specifies the screen's device pixel ratio. Default is 1.
+             * Must be between 0.5 and 100 (integral on macOS).
              */
             devicePixelRatio?: number;
             /**
@@ -10344,26 +10354,30 @@ export namespace Protocol {
             screenId: ScreenId;
             /**
              * Offset of the left edge of the screen in pixels.
+             * Must be between -10000000 and 10000000.
              */
             left?: integer;
             /**
              * Offset of the top edge of the screen in pixels.
+             * Must be between -10000000 and 10000000.
              */
             top?: integer;
             /**
-             * The width of the screen in pixels.
+             * The width of the screen in pixels. Must be between 1 and 16384.
              */
             width?: integer;
             /**
-             * The height of the screen in pixels.
+             * The height of the screen in pixels. Must be between 1 and 16384.
              */
             height?: integer;
             /**
              * Specifies the screen's work area.
+             * Inset values must be between 0 and 16384 and leave a non-empty work area.
              */
             workAreaInsets?: WorkAreaInsets;
             /**
              * Specifies the screen's device pixel ratio.
+             * Must be between 0.5 and 100 (integral on macOS).
              */
             devicePixelRatio?: number;
             /**
@@ -13549,8 +13563,8 @@ export namespace Protocol {
             /**
              * Cookie expiration date as the number of seconds since the UNIX epoch.
              * The value is set to -1 if the expiry date is not set.
-             * The value can be null for values that cannot be represented in
-             * JSON (±Inf).
+             * The value is set to 0 for cookies with the earliest representable
+             * expiration time (e.g. Max-Age <= 0).
              */
             expires: number;
             /**
@@ -21288,20 +21302,24 @@ export namespace Protocol {
             url: string;
             /**
              * Frame left origin in DIP (requires newWindow to be true or headless shell).
+             * Must be between -10000000 and 10000000.
              * @experimental
              */
             left?: integer;
             /**
              * Frame top origin in DIP (requires newWindow to be true or headless shell).
+             * Must be between -10000000 and 10000000.
              * @experimental
              */
             top?: integer;
             /**
              * Frame width in DIP (requires newWindow to be true or headless shell).
+             * Must be between 0 and 131072, and width * height must not exceed 268435456.
              */
             width?: integer;
             /**
              * Frame height in DIP (requires newWindow to be true or headless shell).
+             * Must be between 0 and 131072, and width * height must not exceed 268435456.
              */
             height?: integer;
             /**

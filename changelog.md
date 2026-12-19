@@ -1,7 +1,149 @@
 
 
+## Roll protocol to r1778351 — _2026-12-19T04:26:26.000Z_
+######  Diff: [`20866b3...aadb1d6`](https://github.com/ChromeDevTools/devtools-protocol/compare/20866b3...aadb1d6)
+
+```diff
+@@ domains/Audits.pdl:856 @@ experimental domain Audits
+       # binary or version, missing ABI symbols, initialization failure,
+       # session or translator creation failure, and service crashes).
+       InitializationFailed
++      # The user turned off on-device AI in browser settings.
++      DisabledByUserSetting
++      # A required model, model configuration, or safety model is not
++      # available on this device.
++      ModelNotAvailable
+ 
+   # This issue reports a failure from a Built-in AI API.
+   type BuiltInAIIssueDetails extends object
+diff --git a/pdl/domains/Browser.pdl b/pdl/domains/Browser.pdl
+index 4488c6e9..2d5cc1a7 100644
+--- a/pdl/domains/Browser.pdl
++++ b/pdl/domains/Browser.pdl
+@@ -21,12 +21,16 @@ domain Browser
+   experimental type Bounds extends object
+     properties
+       # The offset from the left edge of the screen to the window in pixels.
++      # Must be between -10000000 and 10000000.
+       optional integer left
+       # The offset from the top edge of the screen to the window in pixels.
++      # Must be between -10000000 and 10000000.
+       optional integer top
+-      # The window width in pixels.
++      # The window width in pixels. Must be between 0 and 131072, and
++      # width * height must not exceed 268435456.
+       optional integer width
+-      # The window height in pixels.
++      # The window height in pixels. Must be between 0 and 131072, and
++      # width * height must not exceed 268435456.
+       optional integer height
+       # The window state. Default to normal.
+       optional WindowState windowState
+@@ -325,10 +329,12 @@ domain Browser
+       # Browser window id.
+       WindowID windowId
+       # The window contents width in DIP. Assumes current width if omitted.
+-      # Must be specified if 'height' is omitted.
++      # Must be specified if 'height' is omitted. Must be between 1 and 131072,
++      # and width * height must not exceed 268435456.
+       optional integer width
+       # The window contents height in DIP. Assumes current height if omitted.
+-      # Must be specified if 'width' is omitted.
++      # Must be specified if 'width' is omitted. Must be between 1 and 131072,
++      # and width * height must not exceed 268435456.
+       optional integer height
+ 
+   # Set dock tile details, platform-specific.
+diff --git a/pdl/domains/Emulation.pdl b/pdl/domains/Emulation.pdl
+index df2f8c23..b0aa9e22 100644
+--- a/pdl/domains/Emulation.pdl
++++ b/pdl/domains/Emulation.pdl
+@@ -633,16 +633,20 @@ domain Emulation
+   experimental command addScreen
+     parameters
+       # Offset of the left edge of the screen in pixels.
++      # Must be between -10000000 and 10000000.
+       integer left
+       # Offset of the top edge of the screen in pixels.
++      # Must be between -10000000 and 10000000.
+       integer top
+-      # The width of the screen in pixels.
++      # The width of the screen in pixels. Must be between 1 and 16384.
+       integer width
+-      # The height of the screen in pixels.
++      # The height of the screen in pixels. Must be between 1 and 16384.
+       integer height
+       # Specifies the screen's work area. Default is entire screen.
++      # Inset values must be between 0 and 16384 and leave a non-empty work area.
+       optional WorkAreaInsets workAreaInsets
+       # Specifies the screen's device pixel ratio. Default is 1.
++      # Must be between 0.5 and 100 (integral on macOS).
+       optional number devicePixelRatio
+       # Specifies the screen's rotation angle. Available values are 0, 90, 180 and 270. Default is 0.
+       optional integer rotation
+@@ -661,16 +665,20 @@ domain Emulation
+       # Target screen identifier.
+       ScreenId screenId
+       # Offset of the left edge of the screen in pixels.
++      # Must be between -10000000 and 10000000.
+       optional integer left
+       # Offset of the top edge of the screen in pixels.
++      # Must be between -10000000 and 10000000.
+       optional integer top
+-      # The width of the screen in pixels.
++      # The width of the screen in pixels. Must be between 1 and 16384.
+       optional integer width
+-      # The height of the screen in pixels.
++      # The height of the screen in pixels. Must be between 1 and 16384.
+       optional integer height
+       # Specifies the screen's work area.
++      # Inset values must be between 0 and 16384 and leave a non-empty work area.
+       optional WorkAreaInsets workAreaInsets
+       # Specifies the screen's device pixel ratio.
++      # Must be between 0.5 and 100 (integral on macOS).
+       optional number devicePixelRatio
+       # Specifies the screen's rotation angle. Available values are 0, 90, 180 and 270.
+       optional integer rotation
+diff --git a/pdl/domains/Network.pdl b/pdl/domains/Network.pdl
+index 4b31df42..ba130b2f 100644
+--- a/pdl/domains/Network.pdl
++++ b/pdl/domains/Network.pdl
+@@ -589,8 +589,8 @@ domain Network
+       string path
+       # Cookie expiration date as the number of seconds since the UNIX epoch.
+       # The value is set to -1 if the expiry date is not set.
+-      # The value can be null for values that cannot be represented in
+-      # JSON (±Inf).
++      # The value is set to 0 for cookies with the earliest representable
++      # expiration time (e.g. Max-Age <= 0).
+       number expires
+       # Cookie size.
+       integer size
+diff --git a/pdl/domains/Target.pdl b/pdl/domains/Target.pdl
+index 32a8ca87..ed503274 100644
+--- a/pdl/domains/Target.pdl
++++ b/pdl/domains/Target.pdl
+@@ -160,12 +160,16 @@ domain Target
+       # The initial URL the page will be navigated to. An empty string indicates about:blank.
+       string url
+       # Frame left origin in DIP (requires newWindow to be true or headless shell).
++      # Must be between -10000000 and 10000000.
+       experimental optional integer left
+       # Frame top origin in DIP (requires newWindow to be true or headless shell).
++      # Must be between -10000000 and 10000000.
+       experimental optional integer top
+       # Frame width in DIP (requires newWindow to be true or headless shell).
++      # Must be between 0 and 131072, and width * height must not exceed 268435456.
+       optional integer width
+       # Frame height in DIP (requires newWindow to be true or headless shell).
++      # Must be between 0 and 131072, and width * height must not exceed 268435456.
+       optional integer height
+       # Frame window state (requires newWindow to be true or headless shell).
+       # Default is normal.
+```
+
 ## Roll protocol to r1777173 — _2026-12-18T04:28:51.000Z_
-######  Diff: [`977f456...f103b17`](https://github.com/ChromeDevTools/devtools-protocol/compare/977f456...f103b17)
+######  Diff: [`977f456...20866b3`](https://github.com/ChromeDevTools/devtools-protocol/compare/977f456...20866b3)
 
 ```diff
 @@ domains/Audits.pdl:408 @@ experimental domain Audits
@@ -43104,19 +43246,4 @@ index 8dad9c98..ee14676c 100644
  
    # Fired when a preload enabled state is updated.
    event preloadEnabledStateUpdated
-```
-
-## Roll protocol to r1297280 — _2024-05-07T04:27:12.000Z_
-######  Diff: [`30f9082...be37be1`](https://github.com/ChromeDevTools/devtools-protocol/compare/30f9082...be37be1)
-
-```diff
-@@ browser_protocol.pdl:6459 @@ domain Network
-       optional string path
-       # If specified, deletes only cookies with the the given name and partitionKey where domain
-       # matches provided URL.
--      optional string partitionKey
-+      experimental optional string partitionKey
- 
-   # Disables network tracking, prevents network events from being sent to the client.
-   command disable
 ```
