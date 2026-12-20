@@ -2425,6 +2425,36 @@
                     ]
                 },
                 {
+                    "id": "HapticsIssueReason",
+                    "description": "Why a Web Haptics request was rejected.",
+                    "type": "string",
+                    "enum": [
+                        "PermissionsPolicyBlocked",
+                        "UserActivationRequired"
+                    ]
+                },
+                {
+                    "id": "HapticsIssueDetails",
+                    "description": "Reports why a web Haptics request was rejected.",
+                    "type": "object",
+                    "properties": [
+                        {
+                            "name": "reason",
+                            "$ref": "HapticsIssueReason"
+                        },
+                        {
+                            "name": "frame",
+                            "$ref": "AffectedFrame"
+                        },
+                        {
+                            "name": "sourceCodeLocation",
+                            "description": "Supplied for renderer-side rejections.",
+                            "optional": true,
+                            "$ref": "SourceCodeLocation"
+                        }
+                    ]
+                },
+                {
                     "id": "SelectivePermissionsInterventionIssueDetails",
                     "description": "The issue warns about blocked calls to privacy sensitive APIs via the\nSelective Permissions Intervention.",
                     "type": "object",
@@ -2625,7 +2655,8 @@
                         "WebInstallIssue",
                         "ViewportFitCoverMissingSafeAreaInsetTopIssue",
                         "WebMCPToolRejectionIssue",
-                        "BuiltInAIIssue"
+                        "BuiltInAIIssue",
+                        "HapticsIssue"
                     ]
                 },
                 {
@@ -2798,6 +2829,11 @@
                             "name": "builtInAIIssueDetails",
                             "optional": true,
                             "$ref": "BuiltInAIIssueDetails"
+                        },
+                        {
+                            "name": "hapticsIssueDetails",
+                            "optional": true,
+                            "$ref": "HapticsIssueDetails"
                         }
                     ]
                 },

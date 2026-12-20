@@ -1,7 +1,52 @@
 
 
+## Roll protocol to r1778591 — _2026-12-20T04:25:53.000Z_
+######  Diff: [`b1e1d3e...14c046f`](https://github.com/ChromeDevTools/devtools-protocol/compare/b1e1d3e...14c046f)
+
+```diff
+@@ domains/Audits.pdl:751 @@ experimental domain Audits
+       optional string manifestUrl
+       WebInstallIssueReason reason
+ 
++  # Why a Web Haptics request was rejected.
++  type HapticsIssueReason extends string
++    enum
++      # The frame's Permissions Policy disallows haptics.
++      PermissionsPolicyBlocked
++      # The frame has not received sticky user activation.
++      UserActivationRequired
++
++  # Reports why a web Haptics request was rejected.
++  type HapticsIssueDetails extends object
++    properties
++      HapticsIssueReason reason
++      AffectedFrame frame
++      # Supplied for renderer-side rejections.
++      optional SourceCodeLocation sourceCodeLocation
++
+   # The issue warns about blocked calls to privacy sensitive APIs via the
+   # Selective Permissions Intervention.
+   type SelectivePermissionsInterventionIssueDetails extends object
+@@ -919,6 +935,7 @@ experimental domain Audits
+       ViewportFitCoverMissingSafeAreaInsetTopIssue
+       WebMCPToolRejectionIssue
+       BuiltInAIIssue
++      HapticsIssue
+ 
+   # This struct holds a list of optional fields with additional information
+   # specific to the kind of issue. When adding a new issue code, please also
+@@ -958,6 +975,7 @@ experimental domain Audits
+       optional ViewportFitCoverMissingSafeAreaInsetTopIssueDetails viewportFitCoverMissingSafeAreaInsetTopIssueDetails
+       optional WebMCPToolRejectionIssueDetails webMCPToolRejectionIssueDetails
+       optional BuiltInAIIssueDetails builtInAIIssueDetails
++      optional HapticsIssueDetails hapticsIssueDetails
+ 
+   # A unique id for a DevTools inspector issue. Allows other entities (e.g.
+   # exceptions, CDP message, console messages, etc.) to reference an issue.
+```
+
 ## Roll protocol to r1778351 — _2026-12-19T04:26:26.000Z_
-######  Diff: [`20866b3...aadb1d6`](https://github.com/ChromeDevTools/devtools-protocol/compare/20866b3...aadb1d6)
+######  Diff: [`20866b3...b1e1d3e`](https://github.com/ChromeDevTools/devtools-protocol/compare/20866b3...b1e1d3e)
 
 ```diff
 @@ domains/Audits.pdl:856 @@ experimental domain Audits
@@ -43231,19 +43276,4 @@ index 8dad9c98..ee14676c 100644
 +    returns
 +      # ID of the tab target created as a result.
 +      Target.TargetID targetId
-```
-
-## Roll protocol to r1297943 — _2024-05-08T04:25:54.000Z_
-######  Diff: [`be37be1...2e6353a`](https://github.com/ChromeDevTools/devtools-protocol/compare/be37be1...2e6353a)
-
-```diff
-@@ browser_protocol.pdl:12125 @@ experimental domain Preload
-       PrerenderingUrlHasEffectiveUrl
-       RedirectedPrerenderingUrlHasEffectiveUrl
-       ActivationUrlHasEffectiveUrl
-+      JavaScriptInterfaceAdded
-+      JavaScriptInterfaceRemoved
- 
-   # Fired when a preload enabled state is updated.
-   event preloadEnabledStateUpdated
 ```

@@ -4068,6 +4068,23 @@ export namespace Protocol {
         }
 
         /**
+         * Why a Web Haptics request was rejected.
+         */
+        export type HapticsIssueReason = ('PermissionsPolicyBlocked' | 'UserActivationRequired');
+
+        /**
+         * Reports why a web Haptics request was rejected.
+         */
+        export interface HapticsIssueDetails {
+            reason: HapticsIssueReason;
+            frame: AffectedFrame;
+            /**
+             * Supplied for renderer-side rejections.
+             */
+            sourceCodeLocation?: SourceCodeLocation;
+        }
+
+        /**
          * The issue warns about blocked calls to privacy sensitive APIs via the
          * Selective Permissions Intervention.
          */
@@ -4186,7 +4203,7 @@ export namespace Protocol {
          * optional fields in InspectorIssueDetails to convey more specific
          * information about the kind of issue.
          */
-        export type InspectorIssueCode = ('CookieIssue' | 'MixedContentIssue' | 'BlockedByResponseIssue' | 'HeavyAdIssue' | 'ContentSecurityPolicyIssue' | 'SharedArrayBufferIssue' | 'CorsIssue' | 'QuirksModeIssue' | 'PartitioningBlobURLIssue' | 'NavigatorUserAgentIssue' | 'GenericIssue' | 'DeprecationIssue' | 'ClientHintIssue' | 'FederatedAuthRequestIssue' | 'BounceTrackingIssue' | 'CookieDeprecationMetadataIssue' | 'StylesheetLoadingIssue' | 'FederatedAuthUserInfoRequestIssue' | 'PropertyRuleIssue' | 'SharedDictionaryIssue' | 'ElementAccessibilityIssue' | 'SRIMessageSignatureIssue' | 'UnencodedDigestIssue' | 'ConnectionAllowlistIssue' | 'PermissionElementIssue' | 'PerformanceIssue' | 'SelectivePermissionsInterventionIssue' | 'EmailVerificationRequestIssue' | 'LazyLoadImageIssue' | 'WebInstallIssue' | 'ViewportFitCoverMissingSafeAreaInsetTopIssue' | 'WebMCPToolRejectionIssue' | 'BuiltInAIIssue');
+        export type InspectorIssueCode = ('CookieIssue' | 'MixedContentIssue' | 'BlockedByResponseIssue' | 'HeavyAdIssue' | 'ContentSecurityPolicyIssue' | 'SharedArrayBufferIssue' | 'CorsIssue' | 'QuirksModeIssue' | 'PartitioningBlobURLIssue' | 'NavigatorUserAgentIssue' | 'GenericIssue' | 'DeprecationIssue' | 'ClientHintIssue' | 'FederatedAuthRequestIssue' | 'BounceTrackingIssue' | 'CookieDeprecationMetadataIssue' | 'StylesheetLoadingIssue' | 'FederatedAuthUserInfoRequestIssue' | 'PropertyRuleIssue' | 'SharedDictionaryIssue' | 'ElementAccessibilityIssue' | 'SRIMessageSignatureIssue' | 'UnencodedDigestIssue' | 'ConnectionAllowlistIssue' | 'PermissionElementIssue' | 'PerformanceIssue' | 'SelectivePermissionsInterventionIssue' | 'EmailVerificationRequestIssue' | 'LazyLoadImageIssue' | 'WebInstallIssue' | 'ViewportFitCoverMissingSafeAreaInsetTopIssue' | 'WebMCPToolRejectionIssue' | 'BuiltInAIIssue' | 'HapticsIssue');
 
         /**
          * This struct holds a list of optional fields with additional information
@@ -4230,6 +4247,7 @@ export namespace Protocol {
             viewportFitCoverMissingSafeAreaInsetTopIssueDetails?: ViewportFitCoverMissingSafeAreaInsetTopIssueDetails;
             webMCPToolRejectionIssueDetails?: WebMCPToolRejectionIssueDetails;
             builtInAIIssueDetails?: BuiltInAIIssueDetails;
+            hapticsIssueDetails?: HapticsIssueDetails;
         }
 
         /**
