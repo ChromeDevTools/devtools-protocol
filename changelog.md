@@ -1,7 +1,44 @@
 
 
+## Roll protocol to r1779893 — _2026-12-22T04:28:00.000Z_
+######  Diff: [`ddd208f...edd6df3`](https://github.com/ChromeDevTools/devtools-protocol/compare/ddd208f...edd6df3)
+
+```diff
+@@ domains/Accessibility.pdl:212 @@ experimental domain Accessibility
+   # This turns on accessibility for the page, which can impact performance until accessibility is disabled.
+   command enable
+ 
+-  # Fetches the accessibility node and partial accessibility tree for this DOM node, if it exists.
++  # Fetches the accessibility node and partial accessibility tree for either the AXNode or
++  # DOM node, if it exists.
+   experimental command getPartialAXTree
+     parameters
+       # Identifier of the node to get the partial accessibility tree for.
+       optional DOM.NodeId nodeId
+       # Identifier of the backend node to get the partial accessibility tree for.
+       optional DOM.BackendNodeId backendNodeId
++      # Identifier of the AXNode to get the partial accessibility tree for. Requires
++      # `Accessibility.enable`.
++      optional AXNodeId axNodeId
++      # The frame in whose document the AXNode for `axNodeId` resides.
++      # If omitted, the root frame is used. Only used with `axNodeId`.
++      optional Page.FrameId frameId
+       # JavaScript object id of the node wrapper to get the partial accessibility tree for.
+       optional Runtime.RemoteObjectId objectId
+       # Whether to fetch this node's ancestors, siblings and children. Defaults to true.
+       optional boolean fetchRelatives
+     returns
+-      # The `Accessibility.AXNode` for this DOM node, if it exists, plus its ancestors, siblings and
+-      # children, if requested.
++      # The `Accessibility.AXNode` for either the AXNode or DOM node, if it exists, plus its
++      # ancestors, siblings and children, if requested.
+       array of AXNode nodes
+ 
+   # Fetches the entire accessibility tree for the root Document
+```
+
 ## Roll protocol to r1778591 — _2026-12-20T04:25:53.000Z_
-######  Diff: [`b1e1d3e...14c046f`](https://github.com/ChromeDevTools/devtools-protocol/compare/b1e1d3e...14c046f)
+######  Diff: [`b1e1d3e...ddd208f`](https://github.com/ChromeDevTools/devtools-protocol/compare/b1e1d3e...ddd208f)
 
 ```diff
 @@ domains/Audits.pdl:751 @@ experimental domain Audits
@@ -43254,26 +43291,4 @@ index 8dad9c98..ee14676c 100644
  
    # Fired when a preload enabled state is updated.
    event preloadEnabledStateUpdated
-```
-
-## Roll protocol to r1298513 — _2024-05-09T04:28:16.000Z_
-######  Diff: [`2e6353a...fd7b5be`](https://github.com/ChromeDevTools/devtools-protocol/compare/2e6353a...fd7b5be)
-
-```diff
-@@ browser_protocol.pdl:12371 @@ experimental domain PWA
-   command uninstall
-     parameters
-       string manifestId
-+
-+  # Launches the installed web app, or an url in the same web app instead of the
-+  # default start url if it is provided. Returns a tab / web contents based
-+  # Target.TargetID which can be used to attach to via Target.attachToTarget or
-+  # similar APIs.
-+  command launch
-+    parameters
-+      string manifestId
-+      optional string url
-+    returns
-+      # ID of the tab target created as a result.
-+      Target.TargetID targetId
 ```

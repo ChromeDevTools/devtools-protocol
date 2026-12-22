@@ -3030,6 +3030,16 @@ export namespace Protocol {
              */
             backendNodeId?: DOM.BackendNodeId;
             /**
+             * Identifier of the AXNode to get the partial accessibility tree for. Requires
+             * `Accessibility.enable`.
+             */
+            axNodeId?: AXNodeId;
+            /**
+             * The frame in whose document the AXNode for `axNodeId` resides.
+             * If omitted, the root frame is used. Only used with `axNodeId`.
+             */
+            frameId?: Page.FrameId;
+            /**
              * JavaScript object id of the node wrapper to get the partial accessibility tree for.
              */
             objectId?: Runtime.RemoteObjectId;
@@ -3041,8 +3051,8 @@ export namespace Protocol {
 
         export interface GetPartialAXTreeResponse {
             /**
-             * The `Accessibility.AXNode` for this DOM node, if it exists, plus its ancestors, siblings and
-             * children, if requested.
+             * The `Accessibility.AXNode` for either the AXNode or DOM node, if it exists, plus its
+             * ancestors, siblings and children, if requested.
              */
             nodes: AXNode[];
         }

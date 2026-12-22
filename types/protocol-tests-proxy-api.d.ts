@@ -752,7 +752,8 @@ export namespace ProtocolTestsProxyApi {
         enable(): Promise<{id: number, result: void, sessionId: string}>;
 
         /**
-         * Fetches the accessibility node and partial accessibility tree for this DOM node, if it exists.
+         * Fetches the accessibility node and partial accessibility tree for either the AXNode or
+         * DOM node, if it exists.
          * @experimental
          */
         getPartialAXTree(params: Protocol.Accessibility.GetPartialAXTreeRequest): Promise<{id: number, result: Protocol.Accessibility.GetPartialAXTreeResponse, sessionId: string}>;
