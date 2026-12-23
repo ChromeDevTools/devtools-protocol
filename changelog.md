@@ -1,7 +1,87 @@
 
 
+## Roll protocol to r1781000 — _2026-12-23T04:28:47.000Z_
+######  Diff: [`8ec9b8a...7089daa`](https://github.com/ChromeDevTools/devtools-protocol/compare/8ec9b8a...7089daa)
+
+```diff
+@@ domains/Audits.pdl:398 @@ experimental domain Audits
+       ResponseWasBlockedByORB
+       NavigationEntryMarkedSkippable
+       BackUINavigationWouldSkipAd
+-      AdScriptMainFrameNavigation
++      AdScriptMainFrameNavigationWithoutUserGesture
+       AutofillAndManualTextPolicyControlledFeaturesInfo
+       AutofillPolicyControlledFeatureInfo
+       ManualTextPolicyControlledFeatureInfo
+diff --git a/pdl/domains/DOM.pdl b/pdl/domains/DOM.pdl
+index 90e37017..f96796d7 100644
+--- a/pdl/domains/DOM.pdl
++++ b/pdl/domains/DOM.pdl
+@@ -382,6 +382,33 @@ domain DOM
+       # Quads that describe node layout relative to viewport.
+       array of Quad quads
+ 
++  # Returns quads that describe the visible part of an element, along with the
++  # visible fraction of the element. Visibility is computed as for an
++  # IntersectionObserver with the implicit root, so it accounts for overflow
++  # clips of ancestors, clip-path, iframes and the viewport, but not for other
++  # elements covering the element. Works for elements only, not for other nodes.
++  experimental command getVisibleContentQuads
++    parameters
++      # Identifier of the node.
++      optional NodeId nodeId
++      # Identifier of the backend node.
++      optional BackendNodeId backendNodeId
++      # JavaScript object id of the node wrapper.
++      optional Runtime.RemoteObjectId objectId
++    returns
++      # Quads that describe the visible part of the element relative to
++      # viewport. Quads that are not visible or have no area are omitted. A
++      # partly visible quad that is not axis-aligned (for example, of a rotated
++      # element) is replaced with its bounding box clipped to the visible area.
++      # Empty for an element without a box of its own, such as one with
++      # `display: contents`.
++      array of Quad quads
++      # Visible fraction of the element's border box, from 0 to 1, as
++      # IntersectionObserverEntry.intersectionRatio reports it for the implicit
++      # root. For an element without area, it is 1 if the element is inside the
++      # visible area and 0 otherwise.
++      number intersectionRatio
++
+   # Returns the root DOM node (and optionally the subtree) to the caller.
+   # Implicitly enables the DOM domain events for the current target.
+   command getDocument
+diff --git a/pdl/domains/Page.pdl b/pdl/domains/Page.pdl
+index 2bf957c7..de9a76dc 100644
+--- a/pdl/domains/Page.pdl
++++ b/pdl/domains/Page.pdl
+@@ -143,6 +143,7 @@ domain Page
+       media-playback-while-not-visible
+       microphone
+       midi
++      monetization
+       on-device-speech-recognition
+       otp-credentials
+       payment
+diff --git a/pdl/domains/WebAuthn.pdl b/pdl/domains/WebAuthn.pdl
+index a54956c9..ae5bd71f 100644
+--- a/pdl/domains/WebAuthn.pdl
++++ b/pdl/domains/WebAuthn.pdl
+@@ -89,6 +89,10 @@ experimental domain WebAuthn
+       # (BS) flag set to this value. Defaults to false.
+       # https://w3c.github.io/webauthn/#sctn-credential-backup
+       optional boolean defaultBackupState
++      # Maximum number of resident credentials stored per (RP ID, user ID) pair.
++      # Must be at least 1. Defaults to 1.
++      # https://github.com/w3c/webauthn/pull/2475
++      optional integer maximumCredentialCountPerRpAndUser
+ 
+   type Credential extends object
+     properties
+```
+
 ## Roll protocol to r1779893 — _2026-12-22T04:28:00.000Z_
-######  Diff: [`ddd208f...edd6df3`](https://github.com/ChromeDevTools/devtools-protocol/compare/ddd208f...edd6df3)
+######  Diff: [`ddd208f...8ec9b8a`](https://github.com/ChromeDevTools/devtools-protocol/compare/ddd208f...8ec9b8a)
 
 ```diff
 @@ domains/Accessibility.pdl:212 @@ experimental domain Accessibility
@@ -43277,18 +43357,4 @@ index 8dad9c98..ee14676c 100644
        target-text
        spelling-error
        grammar-error
-```
-
-## Roll protocol to r1299070 — _2024-05-10T04:26:27.000Z_
-######  Diff: [`fd7b5be...404576f`](https://github.com/ChromeDevTools/devtools-protocol/compare/fd7b5be...404576f)
-
-```diff
-@@ browser_protocol.pdl:12127 @@ experimental domain Preload
-       ActivationUrlHasEffectiveUrl
-       JavaScriptInterfaceAdded
-       JavaScriptInterfaceRemoved
-+      AllPrerenderingCanceled
- 
-   # Fired when a preload enabled state is updated.
-   event preloadEnabledStateUpdated
 ```

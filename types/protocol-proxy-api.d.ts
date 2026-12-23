@@ -1647,6 +1647,16 @@ export namespace ProtocolProxyApi {
         getContentQuads(params: Protocol.DOM.GetContentQuadsRequest): Promise<Protocol.DOM.GetContentQuadsResponse>;
 
         /**
+         * Returns quads that describe the visible part of an element, along with the
+         * visible fraction of the element. Visibility is computed as for an
+         * IntersectionObserver with the implicit root, so it accounts for overflow
+         * clips of ancestors, clip-path, iframes and the viewport, but not for other
+         * elements covering the element. Works for elements only, not for other nodes.
+         * @experimental
+         */
+        getVisibleContentQuads(params: Protocol.DOM.GetVisibleContentQuadsRequest): Promise<Protocol.DOM.GetVisibleContentQuadsResponse>;
+
+        /**
          * Returns the root DOM node (and optionally the subtree) to the caller.
          * Implicitly enables the DOM domain events for the current target.
          */
