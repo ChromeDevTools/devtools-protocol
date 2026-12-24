@@ -1,7 +1,65 @@
 
 
+## Roll protocol to r1781925 — _2026-12-24T04:28:25.000Z_
+######  Diff: [`21efdf0...ac7eaac`](https://github.com/ChromeDevTools/devtools-protocol/compare/21efdf0...ac7eaac)
+
+```diff
+@@ browser_protocol.pdl:16 @@ include domains/Autofill.pdl
+ include domains/BackgroundService.pdl
+ include domains/BluetoothEmulation.pdl
+ include domains/Browser.pdl
++include domains/BuiltInAI.pdl
+ include domains/CSS.pdl
+ include domains/CacheStorage.pdl
+ include domains/Cast.pdl
+diff --git a/pdl/domains/BuiltInAI.pdl b/pdl/domains/BuiltInAI.pdl
+new file mode 100644
+index 00000000..acf935a6
+--- /dev/null
++++ b/pdl/domains/BuiltInAI.pdl
+@@ -0,0 +1,12 @@
++# Copyright 2026 The Chromium Authors
++# Use of this source code is governed by a BSD-style license that can be
++# found in the LICENSE file.
++#
++# Contributing to Chrome DevTools Protocol: https://goo.gle/devtools-contribution-guide-cdp
++
++experimental domain BuiltInAI
++  # Enables the BuiltInAI domain.
++  command enable
++
++  # Disables the BuiltInAI domain.
++  command disable
+diff --git a/pdl/domains/Log.pdl b/pdl/domains/Log.pdl
+index 55cb7d21..efecad71 100644
+--- a/pdl/domains/Log.pdl
++++ b/pdl/domains/Log.pdl
+@@ -37,6 +37,8 @@ domain Log
+       string text
+       optional enum category
+         cors
++        fetch-4xx
++        xhr-4xx
+       # Timestamp when this entry was added.
+       Runtime.Timestamp timestamp
+       # URL of the resource if known.
+diff --git a/pdl/domains/Page.pdl b/pdl/domains/Page.pdl
+index de9a76dc..ba2e33d2 100644
+--- a/pdl/domains/Page.pdl
++++ b/pdl/domains/Page.pdl
+@@ -163,7 +163,7 @@ domain Page
+       sub-apps
+       summarizer
+       sync-xhr
+-      tools
++      tool-composition
+       translator
+       unbounded-element
+       unload
+```
+
 ## Roll protocol to r1781000 — _2026-12-23T04:28:47.000Z_
-######  Diff: [`8ec9b8a...7089daa`](https://github.com/ChromeDevTools/devtools-protocol/compare/8ec9b8a...7089daa)
+######  Diff: [`8ec9b8a...21efdf0`](https://github.com/ChromeDevTools/devtools-protocol/compare/8ec9b8a...21efdf0)
 
 ```diff
 @@ domains/Audits.pdl:398 @@ experimental domain Audits
@@ -43343,18 +43401,4 @@ index 8dad9c98..ee14676c 100644
        scrollbar
        scrollbar-thumb
        scrollbar-button
-```
-
-## Roll protocol to r1300426 — _2024-05-14T04:26:18.000Z_
-######  Diff: [`404576f...2ac7f42`](https://github.com/ChromeDevTools/devtools-protocol/compare/404576f...2ac7f42)
-
-```diff
-@@ browser_protocol.pdl:2626 @@ domain DOM
-       marker
-       backdrop
-       selection
-+      search-text
-       target-text
-       spelling-error
-       grammar-error
 ```

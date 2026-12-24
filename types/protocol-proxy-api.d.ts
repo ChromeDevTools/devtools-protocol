@@ -42,6 +42,8 @@ export namespace ProtocolProxyApi {
 
         Browser: BrowserApi;
 
+        BuiltInAI: BuiltInAIApi;
+
         CSS: CSSApi;
 
         CacheStorage: CacheStorageApi;
@@ -1211,6 +1213,19 @@ export namespace ProtocolProxyApi {
          * @experimental
          */
         on(event: 'downloadProgress', listener: (params: Protocol.Browser.DownloadProgressEvent) => void): void;
+
+    }
+
+    export interface BuiltInAIApi {
+        /**
+         * Enables the BuiltInAI domain.
+         */
+        enable(): Promise<void>;
+
+        /**
+         * Disables the BuiltInAI domain.
+         */
+        disable(): Promise<void>;
 
     }
 

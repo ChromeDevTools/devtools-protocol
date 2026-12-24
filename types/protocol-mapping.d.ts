@@ -2235,6 +2235,20 @@ export namespace ProtocolMapping {
             returnType: Protocol.Browser.SetGlobalPrivacyControlResponse;
         };
         /**
+         * Enables the BuiltInAI domain.
+         */
+        'BuiltInAI.enable': {
+            paramsType: [];
+            returnType: void;
+        };
+        /**
+         * Disables the BuiltInAI domain.
+         */
+        'BuiltInAI.disable': {
+            paramsType: [];
+            returnType: void;
+        };
+        /**
          * Inserts a new rule with the given `ruleText` in a stylesheet with given `styleSheetId`, at the
          * position specified by `location`.
          */
