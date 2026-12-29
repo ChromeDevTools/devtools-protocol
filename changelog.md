@@ -1,7 +1,26 @@
 
 
+## Roll protocol to r1783413 — _2026-12-29T04:38:04.000Z_
+######  Diff: [`d9f7068...30b8797`](https://github.com/ChromeDevTools/devtools-protocol/compare/d9f7068...30b8797)
+
+```diff
+@@ domains/Page.pdl:1256 @@ domain Page
+         # window, the window shows DevTools and the inspected page. Only
+         # available to trusted clients and to embedders that support it.
+         browserWindow
++      # The container and the codecs of the recording. Defaults to `mp4`.
++      experimental optional enum format
++        # AV1 video and Opus audio in an MP4 container.
++        mp4
++        # VP9 video and Opus audio in a WebM container.
++        webm
+     returns
+       # A handle of the stream that holds resulting screencast data.
+       experimental IO.StreamHandle stream
+```
+
 ## Roll protocol to r1781925 — _2026-12-24T04:28:25.000Z_
-######  Diff: [`21efdf0...ac7eaac`](https://github.com/ChromeDevTools/devtools-protocol/compare/21efdf0...ac7eaac)
+######  Diff: [`21efdf0...d9f7068`](https://github.com/ChromeDevTools/devtools-protocol/compare/21efdf0...d9f7068)
 
 ```diff
 @@ browser_protocol.pdl:16 @@ include domains/Autofill.pdl
@@ -43386,19 +43405,4 @@ index 8dad9c98..ee14676c 100644
  
    # Issued when all executionContexts were cleared in browser
    event executionContextsCleared
-```
-
-## Roll protocol to r1301093 — _2024-05-15T04:27:06.000Z_
-######  Diff: [`2ac7f42...e200d9e`](https://github.com/ChromeDevTools/devtools-protocol/compare/2ac7f42...e200d9e)
-
-```diff
-@@ browser_protocol.pdl:2633 @@ domain DOM
-       highlight
-       first-line-inherited
-       scroll-marker
--      scroll-markers
-+      scroll-marker-group
-       scrollbar
-       scrollbar-thumb
-       scrollbar-button
 ```

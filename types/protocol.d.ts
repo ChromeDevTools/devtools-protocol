@@ -18700,6 +18700,11 @@ export namespace Protocol {
             BrowserWindow = 'browserWindow',
         }
 
+        export const enum StartScreenRecordingRequestFormat {
+            Mp4 = 'mp4',
+            Webm = 'webm',
+        }
+
         export interface StartScreenRecordingRequest {
             audio?: boolean;
             /**
@@ -18719,6 +18724,11 @@ export namespace Protocol {
              * @experimental
              */
             captureArea?: ('target' | 'browserWindow');
+            /**
+             * The container and the codecs of the recording. Defaults to `mp4`.
+             * @experimental
+             */
+            format?: ('mp4' | 'webm');
         }
 
         export interface StartScreenRecordingResponse {

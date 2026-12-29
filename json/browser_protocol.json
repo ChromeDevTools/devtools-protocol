@@ -25142,6 +25142,17 @@
                                 "target",
                                 "browserWindow"
                             ]
+                        },
+                        {
+                            "name": "format",
+                            "description": "The container and the codecs of the recording. Defaults to `mp4`.",
+                            "experimental": true,
+                            "optional": true,
+                            "type": "string",
+                            "enum": [
+                                "mp4",
+                                "webm"
+                            ]
                         }
                     ],
                     "returns": [
